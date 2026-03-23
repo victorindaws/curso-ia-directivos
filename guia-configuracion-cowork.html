@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuraciones Esenciales — Cowork & Claude Desktop | EntendIA</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cpath d='M64.76,71.83l45.62-.11c-4.82-11.84-15.45-20.67-26.98-23.74-13.86-3.7-27.66-.35-38.19,8.84-11.33-7.6-23.2-13.85-36.1-18.92C35.2,5.02,82.58-1.76,116.91,22.38c25.1,17.65,38.09,48.3,32.84,78.84h-57.97c-7.89-10.66-16.69-20.21-27.03-29.39Z' fill='none' stroke='%23e77e21' stroke-miterlimit='10' stroke-width='3'/%3E%3Cpath d='M145.79,115.99c-5.32,14.26-14.49,26.61-27.02,36.07-4.54-12.66-9.92-24.37-17.01-36.06h44.03Z' fill='none' stroke='%23e77e21' stroke-miterlimit='10' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap');
+
+    :root {
+      --naranja: #E67E22;
+      --cobre: #A0522D;
+      --ambar: #FFB347;
+      --negro: #0A0A0A;
+      --hueso: #F9F9F9;
+      --gradient-brand: linear-gradient(135deg, #E67E22 0%, #A0522D 40%, #0A0A0A 100%);
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --white-90: rgba(249, 249, 249, 0.9);
+      --white-80: rgba(249, 249, 249, 0.8);
+      --white-60: rgba(249, 249, 249, 0.6);
+      --white-40: rgba(249, 249, 249, 0.4);
+      --white-20: rgba(249, 249, 249, 0.2);
+      --white-10: rgba(249, 249, 249, 0.1);
+      --white-05: rgba(249, 249, 249, 0.05);
+      --blur: 32px;
+      --radius: 24px;
+      --radius-sm: 14px;
+      --radius-pill: 100px;
+      --shadow: 0 8px 32px rgba(0,0,0,0.4);
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', 'Helvetica Neue', Helvetica, system-ui, -apple-system, sans-serif;
+      font-weight: 400;
+      color: var(--hueso);
+      line-height: 1.7;
+      background: var(--negro);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Animated mesh background ── */
+    @keyframes meshDrift {
+      0%, 100% { background-position: 0% 0%, 100% 100%, 50% 50%; }
+      25% { background-position: 100% 0%, 0% 50%, 80% 20%; }
+      50% { background-position: 50% 100%, 50% 0%, 20% 80%; }
+      75% { background-position: 0% 50%, 100% 50%, 50% 20%; }
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 600px 500px at 20% 20%, rgba(230,126,34,0.10) 0%, transparent 70%),
+        radial-gradient(ellipse 500px 400px at 80% 80%, rgba(255,179,71,0.06) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 300px at 50% 50%, rgba(160,82,45,0.05) 0%, transparent 70%);
+      background-size: 200% 200%, 200% 200%, 200% 200%;
+      animation: meshDrift 40s ease-in-out infinite;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── Layout ── */
+    .wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 3rem 2rem 6rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── Header ── */
+    .header {
+      text-align: center;
+      padding: 4rem 0 3rem;
+    }
+    .header .logo { width: 220px; height: auto; margin-bottom: 2rem; }
+    .header h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--hueso);
+      margin-bottom: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+    .header h1 span { color: var(--naranja); }
+    .header .subtitle {
+      font-size: 1.1rem;
+      font-weight: 300;
+      color: var(--white-60);
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Sections ── */
+    .section {
+      margin-bottom: 3rem;
+    }
+    .section-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.5rem;
+      height: 2.5rem;
+      background: var(--naranja);
+      color: var(--negro);
+      font-weight: 800;
+      font-size: 1.1rem;
+      border-radius: 50%;
+      margin-bottom: 1rem;
+    }
+    .section h2 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--hueso);
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.01em;
+    }
+    .section h2 span { color: var(--naranja); }
+    .section .who {
+      display: inline-block;
+      padding: 0.25rem 0.8rem;
+      background: rgba(230,126,34,0.15);
+      border: 1px solid rgba(230,126,34,0.3);
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ambar);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .section .why {
+      margin-bottom: 1.5rem;
+      color: var(--white-60);
+      font-size: 0.95rem;
+    }
+
+    /* ── Glass cards ── */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .glass--naranja {
+      border-color: rgba(230,126,34,0.2);
+      background: rgba(230,126,34,0.04);
+    }
+    .glass--cobre {
+      border-color: rgba(160,82,45,0.2);
+      background: rgba(160,82,45,0.04);
+    }
+    .glass--ambar {
+      border-color: rgba(255,179,71,0.2);
+      background: rgba(255,179,71,0.04);
+    }
+    .glass--alert {
+      border-color: rgba(255,107,107,0.3);
+      background: rgba(255,107,107,0.05);
+    }
+
+    /* ── Steps ── */
+    .steps {
+      list-style: none;
+      counter-reset: step;
+    }
+    .steps li {
+      counter-increment: step;
+      position: relative;
+      padding: 1rem 0 1rem 3.5rem;
+      border-bottom: 1px solid var(--white-05);
+    }
+    .steps li:last-child { border-bottom: none; }
+    .steps li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 1rem;
+      width: 2rem;
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--white-10);
+      border: 1px solid var(--white-20);
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--naranja);
+    }
+    .steps li strong { color: var(--hueso); }
+    .steps li .route {
+      display: block;
+      margin-top: 0.3rem;
+      font-family: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+      font-size: 0.82rem;
+      color: var(--ambar);
+      background: rgba(0,0,0,0.3);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      border: 1px solid rgba(255,179,71,0.15);
+    }
+
+    /* ── Subsection headers ── */
+    .sub-header {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+    .sub-header .icon {
+      width: 2rem;
+      height: 2rem;
+      flex-shrink: 0;
+      color: var(--naranja);
+    }
+    .sub-header h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--hueso);
+    }
+
+    /* ── Info callouts ── */
+    .callout {
+      display: flex;
+      gap: 1rem;
+      padding: 1.2rem 1.5rem;
+      border-radius: var(--radius-sm);
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .callout--tip {
+      background: rgba(230,126,34,0.08);
+      border: 1px solid rgba(230,126,34,0.2);
+      color: var(--white-80);
+    }
+    .callout--warning {
+      background: rgba(255,107,107,0.06);
+      border: 1px solid rgba(255,107,107,0.2);
+      color: var(--white-80);
+    }
+    .callout--success {
+      background: rgba(140,233,154,0.06);
+      border: 1px solid rgba(140,233,154,0.2);
+      color: var(--white-80);
+    }
+    .callout .callout-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+      line-height: 1;
+    }
+
+    /* ── Table ── */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    thead th {
+      background: rgba(230,126,34,0.1);
+      color: var(--ambar);
+      font-weight: 600;
+      text-align: left;
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--white-10);
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    tbody td {
+      padding: 0.8rem 1rem;
+      border-bottom: 1px solid var(--white-05);
+      color: var(--white-80);
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--white-05); }
+
+    /* ── Divider ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--white-10), transparent);
+      margin: 3rem 0;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      text-align: center;
+      padding: 3rem 0 2rem;
+      border-top: 1px solid var(--white-10);
+    }
+    .footer .contact {
+      font-size: 0.95rem;
+      color: var(--white-60);
+      margin-bottom: 1.5rem;
+    }
+    .footer .contact strong {
+      color: var(--hueso);
+    }
+    .footer .contact a {
+      color: var(--naranja);
+      text-decoration: none;
+    }
+    .footer .tagline {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--white-40);
+      font-style: italic;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 640px) {
+      .wrapper { padding: 2rem 1.2rem 4rem; }
+      .header h1 { font-size: 1.8rem; }
+      .section h2 { font-size: 1.3rem; }
+      .glass { padding: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <!-- ═══ HEADER ═══ -->
+  <header class="header">
+    <svg class="logo" viewBox="0 0 340.6 160" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#fff" d="M33.05,99.38c3.37,0,6.35-.9,8.94-2.69,2.58-1.79,4.48-4.19,5.7-7.2h4.35c-.69,2.01-1.65,3.85-2.89,5.54-1.24,1.69-2.69,3.14-4.35,4.35-1.66,1.21-3.49,2.18-5.5,2.89-2,.71-4.09,1.07-6.25,1.07-2.8,0-5.39-.51-7.79-1.54-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79s.51-5.33,1.54-7.75c1.03-2.43,2.43-4.52,4.19-6.29,1.77-1.77,3.85-3.16,6.25-4.19,2.4-1.03,5-1.54,7.79-1.54s5.33.51,7.75,1.54c2.43,1.03,4.52,2.43,6.29,4.19,1.77,1.77,3.16,3.86,4.19,6.29,1.03,2.43,1.54,5.01,1.54,7.75v1.98H17.23c.32,2,.94,3.85,1.86,5.54.92,1.69,2.1,3.14,3.52,4.35,1.42,1.21,3.02,2.18,4.79,2.89,1.77.71,3.65,1.07,5.66,1.07ZM33.05,67.74c-2.01,0-3.89.36-5.66,1.07-1.77.71-3.36,1.68-4.79,2.89-1.42,1.21-2.6,2.68-3.52,4.39-.92,1.71-1.54,3.55-1.86,5.5h31.64c-.32-1.95-.94-3.78-1.86-5.5-.92-1.71-2.1-3.18-3.52-4.39-1.42-1.21-3.03-2.18-4.83-2.89-1.79-.71-3.67-1.07-5.62-1.07Z"/>
+      <path fill="#fff" d="M77.35,63.78c2.69,0,5.22.53,7.59,1.58,2.37,1.06,4.47,2.49,6.29,4.31s3.26,3.92,4.31,6.29c1.05,2.37,1.58,4.9,1.58,7.59v19.78h-3.96v-19.78c0-2.16-.42-4.2-1.27-6.13-.84-1.92-1.98-3.6-3.4-5.02-1.42-1.42-3.1-2.56-5.02-3.4-1.93-.84-3.97-1.27-6.13-1.27s-4.21.42-6.13,1.27c-1.93.84-3.6,1.98-5.02,3.4-1.42,1.42-2.56,3.1-3.4,5.02-.84,1.93-1.27,3.97-1.27,6.13v19.78h-3.96v-19.78c0-2.69.51-5.22,1.54-7.59,1.03-2.37,2.43-4.47,4.19-6.29,1.77-1.82,3.85-3.26,6.25-4.31,2.4-1.05,5-1.58,7.79-1.58Z"/>
+      <path fill="#fff" d="M141.43,83.56c0,2.8-.53,5.39-1.58,7.79-1.06,2.4-2.49,4.48-4.31,6.25-1.82,1.77-3.92,3.16-6.29,4.19-2.37,1.03-4.9,1.54-7.59,1.54s-5.39-.51-7.79-1.54c-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79v-25.71h3.96v13.84h10.68v3.96h-10.68v7.91c0,2.16.42,4.21,1.27,6.13.84,1.93,1.98,3.6,3.4,5.02,1.42,1.42,3.1,2.56,5.02,3.4,1.92.84,3.97,1.27,6.13,1.27s4.2-.42,6.13-1.27c1.92-.84,3.6-1.98,5.02-3.4s2.56-3.1,3.4-5.02c.84-1.92,1.27-3.97,1.27-6.13h3.96Z"/>
+      <path fill="#fff" d="M165.95,99.38c3.37,0,6.35-.9,8.94-2.69,2.58-1.79,4.48-4.19,5.7-7.2h4.35c-.69,2.01-1.65,3.85-2.89,5.54-1.24,1.69-2.69,3.14-4.35,4.35-1.66,1.21-3.49,2.18-5.5,2.89-2,.71-4.09,1.07-6.25,1.07-2.8,0-5.39-.51-7.79-1.54-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79s.51-5.33,1.54-7.75c1.03-2.43,2.43-4.52,4.19-6.29s3.85-3.16,6.25-4.19c2.4-1.03,5-1.54,7.79-1.54s5.33.51,7.75,1.54c2.43,1.03,4.52,2.43,6.29,4.19,1.77,1.77,3.16,3.86,4.19,6.29,1.03,2.43,1.54,5.01,1.54,7.75v1.98h-35.6c.32,2,.94,3.85,1.86,5.54.92,1.69,2.1,3.14,3.52,4.35,1.42,1.21,3.02,2.18,4.79,2.89,1.77.71,3.65,1.07,5.66,1.07ZM165.95,67.74c-2.01,0-3.89.36-5.66,1.07-1.77.71-3.36,1.68-4.79,2.89-1.42,1.21-2.6,2.68-3.52,4.39-.92,1.71-1.54,3.55-1.86,5.5h31.64c-.32-1.95-.94-3.78-1.86-5.5-.92-1.71-2.1-3.18-3.52-4.39-1.42-1.21-3.03-2.18-4.83-2.89-1.79-.71-3.67-1.07-5.62-1.07Z"/>
+      <path fill="#fff" d="M210.25,63.78c2.69,0,5.22.53,7.59,1.58,2.37,1.06,4.47,2.49,6.29,4.31s3.26,3.92,4.31,6.29c1.05,2.37,1.58,4.9,1.58,7.59v19.78h-3.96v-19.78c0-2.16-.42-4.2-1.27-6.13-.84-1.92-1.98-3.6-3.4-5.02-1.42-1.42-3.1-2.56-5.02-3.4-1.93-.84-3.97-1.27-6.13-1.27s-4.21.42-6.13,1.27c-1.93.84-3.6,1.98-5.02,3.4-1.42,1.42-2.56,3.1-3.4,5.02-.84,1.93-1.27,3.97-1.27,6.13v19.78h-3.96v-19.78c0-2.69.51-5.22,1.54-7.59,1.03-2.37,2.43-4.47,4.19-6.29,1.77-1.82,3.85-3.26,6.25-4.31,2.4-1.05,5-1.58,7.79-1.58Z"/>
+      <path fill="#fff" d="M234.77,83.56c0-2.74.51-5.33,1.54-7.75,1.03-2.43,2.43-4.52,4.19-6.29,1.77-1.77,3.85-3.16,6.25-4.19,2.4-1.03,5-1.54,7.79-1.54,3.16,0,6.14.73,8.94,2.18,2.79,1.45,5.09,3.36,6.88,5.74v-15.03h3.96v26.9c0,2.8-.51,5.39-1.54,7.79-1.03,2.4-2.43,4.48-4.19,6.25-1.77,1.77-3.86,3.16-6.29,4.19-2.43,1.03-5.01,1.54-7.75,1.54s-5.39-.51-7.79-1.54c-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79ZM238.73,83.56c0,2.16.42,4.21,1.27,6.13.84,1.93,1.98,3.6,3.4,5.02,1.42,1.42,3.1,2.56,5.02,3.4,1.92.84,3.97,1.27,6.13,1.27s4.2-.42,6.13-1.27c1.92-.84,3.6-1.98,5.02-3.4,1.42-1.42,2.56-3.1,3.4-5.02.84-1.92,1.27-3.97,1.27-6.13s-.42-4.2-1.27-6.13c-.84-1.92-1.98-3.6-3.4-5.02-1.42-1.42-3.1-2.56-5.02-3.4-1.93-.84-3.97-1.27-6.13-1.27s-4.21.42-6.13,1.27c-1.93.84-3.6,1.98-5.02,3.4-1.42,1.42-2.56,3.1-3.4,5.02-.84,1.93-1.27,3.97-1.27,6.13Z"/>
+      <path fill="#fff" d="M279.07,60.62v-3.96h3.96v3.96h-3.96ZM279.07,103.34v-39.55h3.96v39.55h-3.96Z"/>
+      <path fill="#fff" d="M307.55,63.78c2.74,0,5.33.51,7.75,1.54,2.43,1.03,4.52,2.43,6.29,4.19,1.77,1.77,3.16,3.86,4.19,6.29,1.03,2.43,1.54,5.01,1.54,7.75v19.78h-3.96v-7.91c-1.79,2.37-4.09,4.28-6.88,5.73-2.8,1.45-5.77,2.18-8.94,2.18-2.8,0-5.39-.51-7.79-1.54-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79s.51-5.33,1.54-7.75c1.03-2.43,2.43-4.52,4.19-6.29s3.85-3.16,6.25-4.19c2.4-1.03,5-1.54,7.79-1.54ZM307.55,99.38c2.16,0,4.2-.42,6.13-1.27,1.92-.84,3.6-1.98,5.02-3.4s2.56-3.1,3.4-5.02c.84-1.92,1.27-3.97,1.27-6.13s-.42-4.2-1.27-6.13c-.84-1.92-1.98-3.6-3.4-5.02-1.42-1.42-3.1-2.56-5.02-3.4-1.93-.84-3.97-1.27-6.13-1.27s-4.21.42-6.13,1.27c-1.93.84-3.6,1.98-5.02,3.4-1.42,1.42-2.56,3.1-3.4,5.02-.84,1.93-1.27,3.97-1.27,6.13s.42,4.21,1.27,6.13c.84,1.93,1.98,3.6,3.4,5.02,1.42,1.42,3.1,2.56,5.02,3.4,1.92.84,3.97,1.27,6.13,1.27Z"/>
+    </svg>
+    <h1>Configuraciones <span>esenciales</span></h1>
+    <p class="subtitle">Cowork &amp; Claude Desktop &mdash; Plan Team</p>
+  </header>
+
+  <div class="divider"></div>
+
+  <!-- ═══ SECTION 1: ALLOW ALL DOMAINS ═══ -->
+  <section class="section">
+    <div class="section-number">1</div>
+    <h2>Allow All <span>Domains</span></h2>
+    <span class="who">Admin de la cuenta Team</span>
+    <p class="why">Permite que Claude acceda a cualquier sitio web: buscar informacion, leer documentacion, analizar paginas y extraer datos. Sin esto, Claude trabaja a ciegas.</p>
+
+    <div class="glass glass--naranja">
+      <ol class="steps">
+        <li>
+          <strong>Accede al panel de administracion</strong>
+          <span class="route">claude.ai &rarr; Settings (icono engranaje) &rarr; Organization Settings</span>
+        </li>
+        <li>
+          <strong>Busca la seccion de acceso web</strong>
+          <span class="route">Web Access / Allowed Domains</span>
+        </li>
+        <li>
+          <strong>Selecciona &laquo;Allow All Domains&raquo;</strong>
+          <p style="color:var(--white-60);margin-top:0.3rem;">Esto autoriza a Claude a navegar por cualquier pagina web cuando un usuario se lo pida.</p>
+        </li>
+        <li>
+          <strong>Guarda los cambios</strong>
+          <p style="color:var(--white-60);margin-top:0.3rem;">Los cambios se aplican inmediatamente a todos los miembros del Team.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="callout callout--tip">
+      <span class="callout-icon">&#9432;</span>
+      <div><strong>Por que es importante:</strong> Durante el programa, los participantes necesitan que Claude acceda a webs para analizar competidores, consultar documentacion, buscar datos de mercado y mas. Sin esta opcion, cada dominio hay que autorizarlo manualmente.</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ SECTION 2: BYPASS PERMISSIONS ═══ -->
+  <section class="section">
+    <div class="section-number">2</div>
+    <h2>Allow Bypass <span>Permissions</span></h2>
+    <span class="who">Admin + cada participante</span>
+    <p class="why">Evita que Claude pida permiso para cada accion individual (leer un archivo, ejecutar una tarea, guardar un documento). Agiliza enormemente el flujo de trabajo.</p>
+
+    <!-- Nivel 1: Admin -->
+    <div class="glass glass--cobre">
+      <div class="sub-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <h3>Paso A &mdash; Nivel organizacion (Admin)</h3>
+      </div>
+      <ol class="steps">
+        <li>
+          <strong>Accede al panel de administracion</strong>
+          <span class="route">claude.ai &rarr; Settings &rarr; Organization Settings</span>
+        </li>
+        <li>
+          <strong>Busca la seccion de permisos de Cowork / Claude Code</strong>
+          <span class="route">Cowork Settings / Claude Code &rarr; Permissions</span>
+        </li>
+        <li>
+          <strong>Activa &laquo;Allow members to use Bypass Permissions&raquo;</strong>
+          <p style="color:var(--white-60);margin-top:0.3rem;">Esto NO activa el bypass para todos. Solo autoriza que cada usuario pueda hacerlo individualmente.</p>
+        </li>
+        <li>
+          <strong>Guarda los cambios</strong>
+        </li>
+      </ol>
+
+      <div class="callout callout--warning">
+        <span class="callout-icon">&#9888;</span>
+        <div><strong>Importante:</strong> Si el admin no activa esto a nivel de organizacion, los participantes NO veran la opcion en sus ajustes personales. Este paso es imprescindible.</div>
+      </div>
+    </div>
+
+    <!-- Nivel 2: Usuario -->
+    <div class="glass glass--ambar">
+      <div class="sub-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/>
+        </svg>
+        <h3>Paso B &mdash; Nivel usuario (cada participante)</h3>
+      </div>
+      <ol class="steps">
+        <li>
+          <strong>Abre Cowork en Claude Desktop</strong>
+          <p style="color:var(--white-60);margin-top:0.3rem;">Haz clic en la pestana Cowork en la parte superior de la app.</p>
+        </li>
+        <li>
+          <strong>Accede a los ajustes de permisos</strong>
+          <span class="route">Cowork &rarr; Settings / Permissions</span>
+        </li>
+        <li>
+          <strong>Activa &laquo;Bypass Permissions&raquo; o &laquo;Auto-approve actions&raquo;</strong>
+          <p style="color:var(--white-60);margin-top:0.3rem;">Con esto activo, Claude ejecuta las acciones directamente sin pedirte confirmacion cada vez.</p>
+        </li>
+      </ol>
+
+      <div class="callout callout--success">
+        <span class="callout-icon">&#10003;</span>
+        <div><strong>Resultado:</strong> Claude puede leer archivos, crear documentos, ejecutar tareas y guardar resultados sin interrupciones. Justo lo que necesitamos para el programa.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ SECTION 3: INTEGRACIONES ═══ -->
+  <section class="section">
+    <div class="section-number">3</div>
+    <h2>Integraciones y <span>Conectores</span></h2>
+    <span class="who">Cada participante</span>
+    <p class="why">Sin integraciones, Cowork solo puede trabajar con lo que le pegues en el chat. Con integraciones, accede a tus archivos reales, navega la web y trabaja con tus documentos directamente.</p>
+
+    <div class="glass">
+      <ol class="steps">
+        <li>
+          <strong>Acepta el acceso a carpetas cuando Cowork lo solicite</strong>
+          <p style="color:var(--white-60);margin-top:0.3rem;">La primera vez que uses Cowork, te pedira permiso para acceder a una carpeta de tu ordenador. <strong>Acepta.</strong> Esto le permite leer y crear archivos en tu equipo.</p>
+        </li>
+        <li>
+          <strong>Configura la carpeta de trabajo de tu empresa</strong>
+          <p style="color:var(--white-60);margin-top:0.3rem;">Crea una carpeta dedicada (ej: <code>/Mi-Empresa</code>) donde Cowork leera y guardara documentos. Idealmente con subcarpetas por area: <code>/clientes</code>, <code>/operaciones</code>, <code>/finanzas</code>.</p>
+        </li>
+        <li>
+          <strong>Verifica que Cowork puede acceder a tus archivos</strong>
+          <p style="color:var(--white-60);margin-top:0.3rem;">Prueba con: <em>&laquo;Lee el archivo X de mi carpeta y resumelo.&raquo;</em> Si lo hace, la integracion funciona.</p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="callout callout--tip">
+      <span class="callout-icon">&#9432;</span>
+      <div><strong>La diferencia clave:</strong> Sin acceso a archivos, Cowork es un chat inteligente. Con acceso a archivos, es un asistente que trabaja con tus documentos reales. Para el programa, necesitamos lo segundo.</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ SECTION 4: CUSTOM INSTRUCTIONS ═══ -->
+  <section class="section">
+    <div class="section-number">4</div>
+    <h2>Custom Instructions <span>organizacion</span></h2>
+    <span class="who">Admin de la cuenta Team</span>
+    <p class="why">Define instrucciones globales que aplican a todos los miembros del Team automaticamente. Claude conoce vuestra empresa sin que cada persona tenga que explicarselo.</p>
+
+    <div class="glass glass--naranja">
+      <ol class="steps">
+        <li>
+          <strong>Accede al panel de administracion</strong>
+          <span class="route">claude.ai &rarr; Settings &rarr; Organization Settings</span>
+        </li>
+        <li>
+          <strong>Busca &laquo;Custom Instructions&raquo; o &laquo;System Prompt&raquo;</strong>
+          <span class="route">Organization &rarr; Custom Instructions / System Prompt</span>
+        </li>
+        <li>
+          <strong>Escribe las instrucciones base de vuestra empresa</strong>
+          <p style="color:var(--white-60);margin-top:0.3rem;">Incluye informacion esencial que Claude debe saber siempre:</p>
+        </li>
+      </ol>
+
+      <div style="margin-top:1rem;margin-left:3.5rem;">
+        <div class="glass" style="padding:1.2rem;background:rgba(0,0,0,0.3);border-color:rgba(255,179,71,0.15);">
+          <p style="font-family:'SF Mono','Fira Code','Consolas',monospace;font-size:0.82rem;color:var(--ambar);line-height:1.8;">
+            Somos [nombre empresa], una empresa de [sector] con sede en [ciudad].<br>
+            Nuestros clientes son [tipo de cliente].<br>
+            El tono de comunicacion es [profesional/cercano/formal].<br>
+            Usamos &laquo;[termino A]&raquo; en lugar de &laquo;[termino B]&raquo;.<br>
+            Los documentos siempre incluyen [logo/disclaimer/formato].<br>
+            Idioma principal: espanol.
+          </p>
+        </div>
+      </div>
+
+      <div class="callout callout--success" style="margin-top:1.5rem;">
+        <span class="callout-icon">&#10003;</span>
+        <div><strong>Resultado:</strong> Todos los miembros del Team reciben estas instrucciones automaticamente. Es el primer paso hacia la gobernanza de IA que veremos en la semana 2.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ SECTION 5: PRIVACIDAD ═══ -->
+  <section class="section">
+    <div class="section-number">5</div>
+    <h2>Politica de <span>datos y privacidad</span></h2>
+    <span class="who">Admin de la cuenta Team</span>
+    <p class="why">Los directivos necesitan la tranquilidad de saber que los datos de su empresa NO se usan para entrenar modelos de IA. Sin esta confianza, nadie metera datos reales &mdash; y sin datos reales, el programa no funciona.</p>
+
+    <div class="glass glass--alert">
+      <ol class="steps">
+        <li>
+          <strong>Accede a la configuracion de privacidad</strong>
+          <span class="route">claude.ai &rarr; Settings &rarr; Organization &rarr; Data &amp; Privacy</span>
+        </li>
+        <li>
+          <strong>Verifica que &laquo;Improve Anthropic&rsquo;s models&raquo; esta DESACTIVADO</strong>
+          <p style="color:var(--white-60);margin-top:0.3rem;">En cuentas Team, esto viene desactivado por defecto. Pero hay que verificarlo con los propios ojos.</p>
+        </li>
+        <li>
+          <strong>Revisa la politica de retencion de datos</strong>
+          <p style="color:var(--white-60);margin-top:0.3rem;">Anthropic retiene los datos durante un periodo limitado para deteccion de abuso, pero NO los usa para entrenar. Verifica que la politica esta clara para todos los participantes.</p>
+        </li>
+        <li>
+          <strong>Comunica a los participantes</strong>
+          <p style="color:var(--white-60);margin-top:0.3rem;">Envia un mensaje al equipo confirmando: <em>&laquo;Hemos verificado que nuestros datos no se usan para entrenar IA. Podeis trabajar con documentos reales con confianza.&raquo;</em></p>
+        </li>
+      </ol>
+    </div>
+
+    <div class="callout callout--warning">
+      <span class="callout-icon">&#9888;</span>
+      <div><strong>Critico:</strong> Si los participantes no confian en la privacidad, usaran datos inventados o genericos. Y con datos genericos, los resultados de la IA son genericos. Verificar esto en la primera sesion elimina esa barrera.</div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ SECTION 6: RECOMENDACIONES ═══ -->
+  <section class="section">
+    <div class="section-number">6</div>
+    <h2>Configuraciones <span>recomendadas</span></h2>
+    <span class="who">Cada participante</span>
+    <p class="why">Ajustes personales que mejoran la experiencia con Cowork y Claude Desktop desde el primer dia.</p>
+
+    <div class="glass">
+      <div class="sub-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+        </svg>
+        <h3>Modelo</h3>
+      </div>
+      <p style="color:var(--white-80);margin-bottom:0.5rem;">Usa el modelo mas potente disponible en tu plan (normalmente Claude Sonnet o Claude Opus). Para tareas complejas como analisis de datos o documentos largos, el modelo superior marca la diferencia.</p>
+      <span class="route">Claude Desktop &rarr; Selector de modelo (esquina inferior izquierda del chat)</span>
+    </div>
+
+    <div class="glass">
+      <div class="sub-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/>
+        </svg>
+        <h3>Carpeta de trabajo</h3>
+      </div>
+      <p style="color:var(--white-80);margin-bottom:0.5rem;">Configura una carpeta principal en tu ordenador donde Cowork lee y escribe archivos. Organiza por areas de negocio para que Claude encuentre lo que necesita.</p>
+      <div style="margin-top:0.8rem;padding:1rem;background:rgba(0,0,0,0.3);border-radius:8px;font-family:'SF Mono','Fira Code','Consolas',monospace;font-size:0.82rem;color:var(--ambar);line-height:2;">
+        /mi-empresa<br>
+        &nbsp;&nbsp;/clientes<br>
+        &nbsp;&nbsp;/operaciones<br>
+        &nbsp;&nbsp;/finanzas<br>
+        &nbsp;&nbsp;/rrhh
+      </div>
+    </div>
+
+    <div class="glass">
+      <div class="sub-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        </svg>
+        <h3>Contexto persistente (Memory)</h3>
+      </div>
+      <p style="color:var(--white-80);margin-bottom:0.5rem;">Dale a Claude informacion sobre ti que quieres que recuerde siempre: tu nombre, tu cargo, tu empresa, tus preferencias de tono y formato. Asi no tienes que repetirlo en cada conversacion.</p>
+      <span class="route">Claude Desktop &rarr; Settings &rarr; Custom Instructions / Memory</span>
+    </div>
+
+    <div class="glass">
+      <div class="sub-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        <h3>Skills (soluciones reutilizables)</h3>
+      </div>
+      <p style="color:var(--white-80);">Cuando crees una solucion que funciona (como en el ejercicio de la semana 1), guardala como Skill. Asi puedes reutilizarla con un clic en lugar de reescribir el prompt cada vez. En la semana 2 aprenderemos a compartir Skills con el equipo.</p>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ PROBLEMAS FRECUENTES ═══ -->
+  <section class="section">
+    <h2 style="margin-bottom:1.5rem;">Problemas <span style="color:var(--naranja);">frecuentes</span></h2>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:35%;">Problema</th>
+            <th>Solucion</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>No veo la opcion de Bypass Permissions</strong></td>
+            <td>El admin de tu empresa aun no la ha activado a nivel de organizacion. Pide al responsable que siga el Paso A de la seccion 2.</td>
+          </tr>
+          <tr>
+            <td><strong>Claude no puede acceder a webs</strong></td>
+            <td>El admin debe activar &laquo;Allow All Domains&raquo; en la configuracion de la organizacion (seccion 1).</td>
+          </tr>
+          <tr>
+            <td><strong>Cowork no ve mis archivos</strong></td>
+            <td>Verifica que has aceptado el acceso a carpetas cuando Cowork lo solicito. Si no lo hiciste, cierra y vuelve a abrir Cowork &mdash; te lo pedira de nuevo.</td>
+          </tr>
+          <tr>
+            <td><strong>Claude no sabe nada de mi empresa</strong></td>
+            <td>El admin debe configurar las Custom Instructions a nivel de organizacion (seccion 4). Mientras tanto, puedes anadir contexto en tus Custom Instructions personales.</td>
+          </tr>
+          <tr>
+            <td><strong>Me preocupa la privacidad de mis datos</strong></td>
+            <td>Las cuentas Team no usan tus datos para entrenar modelos. Verificalo con tu admin en Settings &rarr; Data &amp; Privacy (seccion 5).</td>
+          </tr>
+          <tr>
+            <td><strong>Claude pide confirmacion para cada accion</strong></td>
+            <td>Activa Bypass Permissions en tus ajustes personales de Cowork (seccion 2, Paso B).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ═══ FOOTER ═══ -->
+  <footer class="footer">
+    <div class="contact">
+      <strong>Soporte</strong><br>
+      Victor Peris &mdash; <a href="tel:+34647827755">+34 647 827 755</a> (telefono / WhatsApp)<br>
+      Escribe o llama si tienes cualquier duda con la configuracion.
+    </div>
+    <svg style="width:140px;height:auto;margin-bottom:1rem;opacity:0.4;" viewBox="0 0 340.6 160" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#F9F9F9" d="M33.05,99.38c3.37,0,6.35-.9,8.94-2.69,2.58-1.79,4.48-4.19,5.7-7.2h4.35c-.69,2.01-1.65,3.85-2.89,5.54-1.24,1.69-2.69,3.14-4.35,4.35-1.66,1.21-3.49,2.18-5.5,2.89-2,.71-4.09,1.07-6.25,1.07-2.8,0-5.39-.51-7.79-1.54-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79s.51-5.33,1.54-7.75c1.03-2.43,2.43-4.52,4.19-6.29,1.77-1.77,3.85-3.16,6.25-4.19,2.4-1.03,5-1.54,7.79-1.54s5.33.51,7.75,1.54c2.43,1.03,4.52,2.43,6.29,4.19,1.77,1.77,3.16,3.86,4.19,6.29,1.03,2.43,1.54,5.01,1.54,7.75v1.98H17.23c.32,2,.94,3.85,1.86,5.54.92,1.69,2.1,3.14,3.52,4.35,1.42,1.21,3.02,2.18,4.79,2.89,1.77.71,3.65,1.07,5.66,1.07ZM33.05,67.74c-2.01,0-3.89.36-5.66,1.07-1.77.71-3.36,1.68-4.79,2.89-1.42,1.21-2.6,2.68-3.52,4.39-.92,1.71-1.54,3.55-1.86,5.5h31.64c-.32-1.95-.94-3.78-1.86-5.5-.92-1.71-2.1-3.18-3.52-4.39-1.42-1.21-3.03-2.18-4.83-2.89-1.79-.71-3.67-1.07-5.62-1.07Z"/>
+      <path fill="#F9F9F9" d="M77.35,63.78c2.69,0,5.22.53,7.59,1.58,2.37,1.06,4.47,2.49,6.29,4.31s3.26,3.92,4.31,6.29c1.05,2.37,1.58,4.9,1.58,7.59v19.78h-3.96v-19.78c0-2.16-.42-4.2-1.27-6.13-.84-1.92-1.98-3.6-3.4-5.02-1.42-1.42-3.1-2.56-5.02-3.4-1.93-.84-3.97-1.27-6.13-1.27s-4.21.42-6.13,1.27c-1.93.84-3.6,1.98-5.02,3.4-1.42,1.42-2.56,3.1-3.4,5.02-.84,1.93-1.27,3.97-1.27,6.13v19.78h-3.96v-19.78c0-2.69.51-5.22,1.54-7.59,1.03-2.37,2.43-4.47,4.19-6.29,1.77-1.82,3.85-3.26,6.25-4.31,2.4-1.05,5-1.58,7.79-1.58Z"/>
+      <path fill="#F9F9F9" d="M141.43,83.56c0,2.8-.53,5.39-1.58,7.79-1.06,2.4-2.49,4.48-4.31,6.25-1.82,1.77-3.92,3.16-6.29,4.19-2.37,1.03-4.9,1.54-7.59,1.54s-5.39-.51-7.79-1.54c-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79v-25.71h3.96v13.84h10.68v3.96h-10.68v7.91c0,2.16.42,4.21,1.27,6.13.84,1.93,1.98,3.6,3.4,5.02,1.42,1.42,3.1,2.56,5.02,3.4,1.92.84,3.97,1.27,6.13,1.27s4.2-.42,6.13-1.27c1.92-.84,3.6-1.98,5.02-3.4s2.56-3.1,3.4-5.02c.84-1.92,1.27-3.97,1.27-6.13h3.96Z"/>
+      <path fill="#F9F9F9" d="M165.95,99.38c3.37,0,6.35-.9,8.94-2.69,2.58-1.79,4.48-4.19,5.7-7.2h4.35c-.69,2.01-1.65,3.85-2.89,5.54-1.24,1.69-2.69,3.14-4.35,4.35-1.66,1.21-3.49,2.18-5.5,2.89-2,.71-4.09,1.07-6.25,1.07-2.8,0-5.39-.51-7.79-1.54-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79s.51-5.33,1.54-7.75c1.03-2.43,2.43-4.52,4.19-6.29s3.85-3.16,6.25-4.19c2.4-1.03,5-1.54,7.79-1.54s5.33.51,7.75,1.54c2.43,1.03,4.52,2.43,6.29,4.19,1.77,1.77,3.16,3.86,4.19,6.29,1.03,2.43,1.54,5.01,1.54,7.75v1.98h-35.6c.32,2,.94,3.85,1.86,5.54.92,1.69,2.1,3.14,3.52,4.35,1.42,1.21,3.02,2.18,4.79,2.89,1.77.71,3.65,1.07,5.66,1.07ZM165.95,67.74c-2.01,0-3.89.36-5.66,1.07-1.77.71-3.36,1.68-4.79,2.89-1.42,1.21-2.6,2.68-3.52,4.39-.92,1.71-1.54,3.55-1.86,5.5h31.64c-.32-1.95-.94-3.78-1.86-5.5-.92-1.71-2.1-3.18-3.52-4.39-1.42-1.21-3.03-2.18-4.83-2.89-1.79-.71-3.67-1.07-5.62-1.07Z"/>
+      <path fill="#F9F9F9" d="M210.25,63.78c2.69,0,5.22.53,7.59,1.58,2.37,1.06,4.47,2.49,6.29,4.31s3.26,3.92,4.31,6.29c1.05,2.37,1.58,4.9,1.58,7.59v19.78h-3.96v-19.78c0-2.16-.42-4.2-1.27-6.13-.84-1.92-1.98-3.6-3.4-5.02-1.42-1.42-3.1-2.56-5.02-3.4-1.93-.84-3.97-1.27-6.13-1.27s-4.21.42-6.13,1.27c-1.93.84-3.6,1.98-5.02,3.4-1.42,1.42-2.56,3.1-3.4,5.02-.84,1.93-1.27,3.97-1.27,6.13v19.78h-3.96v-19.78c0-2.69.51-5.22,1.54-7.59,1.03-2.37,2.43-4.47,4.19-6.29,1.77-1.82,3.85-3.26,6.25-4.31,2.4-1.05,5-1.58,7.79-1.58Z"/>
+      <path fill="#F9F9F9" d="M234.77,83.56c0-2.74.51-5.33,1.54-7.75,1.03-2.43,2.43-4.52,4.19-6.29,1.77-1.77,3.85-3.16,6.25-4.19,2.4-1.03,5-1.54,7.79-1.54,3.16,0,6.14.73,8.94,2.18,2.79,1.45,5.09,3.36,6.88,5.74v-15.03h3.96v26.9c0,2.8-.51,5.39-1.54,7.79-1.03,2.4-2.43,4.48-4.19,6.25-1.77,1.77-3.86,3.16-6.29,4.19-2.43,1.03-5.01,1.54-7.75,1.54s-5.39-.51-7.79-1.54c-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79ZM238.73,83.56c0,2.16.42,4.21,1.27,6.13.84,1.93,1.98,3.6,3.4,5.02,1.42,1.42,3.1,2.56,5.02,3.4,1.92.84,3.97,1.27,6.13,1.27s4.2-.42,6.13-1.27c1.92-.84,3.6-1.98,5.02-3.4,1.42-1.42,2.56-3.1,3.4-5.02.84-1.92,1.27-3.97,1.27-6.13s-.42-4.2-1.27-6.13c-.84-1.92-1.98-3.6-3.4-5.02-1.42-1.42-3.1-2.56-5.02-3.4-1.93-.84-3.97-1.27-6.13-1.27s-4.21.42-6.13,1.27c-1.93.84-3.6,1.98-5.02,3.4-1.42,1.42-2.56,3.1-3.4,5.02-.84,1.93-1.27,3.97-1.27,6.13Z"/>
+      <path fill="#F9F9F9" d="M279.07,60.62v-3.96h3.96v3.96h-3.96ZM279.07,103.34v-39.55h3.96v39.55h-3.96Z"/>
+      <path fill="#F9F9F9" d="M307.55,63.78c2.74,0,5.33.51,7.75,1.54,2.43,1.03,4.52,2.43,6.29,4.19,1.77,1.77,3.16,3.86,4.19,6.29,1.03,2.43,1.54,5.01,1.54,7.75v19.78h-3.96v-7.91c-1.79,2.37-4.09,4.28-6.88,5.73-2.8,1.45-5.77,2.18-8.94,2.18-2.8,0-5.39-.51-7.79-1.54-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79s.51-5.33,1.54-7.75c1.03-2.43,2.43-4.52,4.19-6.29s3.85-3.16,6.25-4.19c2.4-1.03,5-1.54,7.79-1.54ZM307.55,99.38c2.16,0,4.2-.42,6.13-1.27,1.92-.84,3.6-1.98,5.02-3.4s2.56-3.1,3.4-5.02c.84-1.92,1.27-3.97,1.27-6.13s-.42-4.2-1.27-6.13c-.84-1.92-1.98-3.6-3.4-5.02-1.42-1.42-3.1-2.56-5.02-3.4-1.93-.84-3.97-1.27-6.13-1.27s-4.21.42-6.13,1.27c-1.93.84-3.6,1.98-5.02,3.4-1.42,1.42-2.56,3.1-3.4,5.02-.84,1.93-1.27,3.97-1.27,6.13s.42,4.21,1.27,6.13c.84,1.93,1.98,3.6,3.4,5.02,1.42,1.42,3.1,2.56,5.02,3.4,1.92.84,3.97,1.27,6.13,1.27Z"/>
+    </svg>
+    <p class="tagline">Smart decisions start with entendia</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
