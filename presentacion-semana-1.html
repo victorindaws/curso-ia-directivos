@@ -1,0 +1,2545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IA para Directivos — Semana 1 | EntendIA</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cpath d='M64.76,71.83l45.62-.11c-4.82-11.84-15.45-20.67-26.98-23.74-13.86-3.7-27.66-.35-38.19,8.84-11.33-7.6-23.2-13.85-36.1-18.92C35.2,5.02,82.58-1.76,116.91,22.38c25.1,17.65,38.09,48.3,32.84,78.84h-57.97c-7.89-10.66-16.69-20.21-27.03-29.39Z' fill='none' stroke='%23e77e21' stroke-miterlimit='10' stroke-width='3'/%3E%3Cpath d='M145.79,115.99c-5.32,14.26-14.49,26.61-27.02,36.07-4.54-12.66-9.92-24.37-17.01-36.06h44.03Z' fill='none' stroke='%23e77e21' stroke-miterlimit='10' stroke-width='3'/%3E%3C/svg%3E">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800;900&display=swap');
+
+    :root {
+      --naranja: #E67E22;
+      --cobre: #A0522D;
+      --ambar: #FFB347;
+      --negro: #0A0A0A;
+      --hueso: #F9F9F9;
+      /* teal/gold removed - not part of real brand */
+      --gradient-brand: linear-gradient(135deg, #E67E22 0%, #A0522D 40%, #0A0A0A 100%);
+      --glass-bg: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --glass-bg-warm: rgba(255, 179, 71, 0.05);
+      --glass-border-warm: rgba(255, 179, 71, 0.12);
+      --white-90: rgba(249, 249, 249, 0.9);
+      --white-80: rgba(249, 249, 249, 0.8);
+      --white-60: rgba(249, 249, 249, 0.6);
+      --white-40: rgba(249, 249, 249, 0.4);
+      --white-20: rgba(249, 249, 249, 0.2);
+      --white-10: rgba(249, 249, 249, 0.1);
+      --white-05: rgba(249, 249, 249, 0.05);
+      --blur: 32px;
+      --radius: 24px;
+      --radius-sm: 14px;
+      --radius-pill: 100px;
+      --shadow: 0 8px 32px rgba(0,0,0,0.4);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,0.5);
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+
+    body {
+      font-family: 'Inter', 'Helvetica Neue', Helvetica, system-ui, -apple-system, sans-serif;
+      font-weight: 400;
+      color: var(--hueso);
+      line-height: 1.6;
+      background: var(--negro);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Slide base ── */
+    .slide {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      scroll-snap-align: start;
+    }
+
+    .sc {
+      max-width: 1200px;
+      width: 100%;
+      padding: 0 5%;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* ── Sunset Mesh Animated Background ── */
+    @keyframes meshDrift {
+      0%, 100% { background-position: 0% 0%, 100% 100%, 50% 50%; }
+      25% { background-position: 100% 0%, 0% 50%, 80% 20%; }
+      50% { background-position: 50% 100%, 50% 0%, 20% 80%; }
+      75% { background-position: 0% 50%, 100% 50%, 50% 20%; }
+    }
+
+    .bg-dark {
+      background: var(--negro);
+    }
+    .bg-dark::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 600px 500px at 20% 20%, rgba(230,126,34,0.12) 0%, transparent 70%),
+        radial-gradient(ellipse 500px 400px at 80% 80%, rgba(255,179,71,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 300px at 50% 50%, rgba(160,82,45,0.06) 0%, transparent 70%);
+      background-size: 200% 200%, 200% 200%, 200% 200%;
+      animation: meshDrift 40s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    .bg-warm {
+      background: linear-gradient(160deg, #1a1008 0%, var(--negro) 40%, #120d06 100%);
+    }
+    .bg-warm::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 500px 500px at 30% 20%, rgba(230,126,34,0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 400px at 70% 80%, rgba(160,82,45,0.1) 0%, transparent 70%),
+        radial-gradient(ellipse 350px 350px at 50% 50%, rgba(255,179,71,0.06) 0%, transparent 70%);
+      background-size: 200% 200%, 200% 200%, 200% 200%;
+      animation: meshDrift 35s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    .bg-gradient {
+      background: linear-gradient(135deg, #E67E22 0%, #A0522D 40%, #0A0A0A 100%);
+    }
+    .bg-gradient::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 600px 500px at 30% 70%, rgba(255,179,71,0.2) 0%, transparent 60%),
+        radial-gradient(ellipse 500px 400px at 80% 20%, rgba(230,126,34,0.15) 0%, transparent 60%);
+      background-size: 200% 200%, 200% 200%;
+      animation: meshDrift 30s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    /* ── Shader backgrounds ── */
+    .shader-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .slide.has-shader::before {
+      display: none !important;
+    }
+
+    .bg-cobre {
+      background: linear-gradient(160deg, #1a0f08 0%, var(--negro) 50%, #0f0a06 100%);
+    }
+    .bg-cobre::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 500px 500px at 70% 20%, rgba(160,82,45,0.15) 0%, transparent 70%),
+        radial-gradient(ellipse 400px 400px at 30% 80%, rgba(230,126,34,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 350px 350px at 50% 50%, rgba(255,179,71,0.05) 0%, transparent 70%);
+      background-size: 200% 200%, 200% 200%, 200% 200%;
+      animation: meshDrift 38s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    /* ── Particles (CSS only) ── */
+    .particles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .particle {
+      position: absolute;
+      border-radius: 50%;
+      animation: particleFloat linear infinite;
+      opacity: 0;
+    }
+    @keyframes particleFloat {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* ── Logo top-left ── */
+    .logo-tl {
+      position: absolute;
+      top: 28px;
+      left: 36px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo-tl svg {
+      height: 28px;
+      width: 28px;
+      color: var(--white-60);
+    }
+
+    /* ── Typography — Thin/Bold contrast ── */
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 200;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    h1 strong, h1 b {
+      font-weight: 700;
+      color: var(--naranja);
+    }
+    h2 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--naranja);
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+      text-shadow: 0 0 40px rgba(230, 126, 34, 0.25);
+    }
+    h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--hueso);
+    }
+    h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--naranja);
+      margin-bottom: 0.4rem;
+    }
+    p, li {
+      font-size: 1rem;
+      color: var(--white-80);
+      line-height: 1.7;
+    }
+
+    /* ── Glass cards — POTENTE, borderless ── */
+    .glass {
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(var(--blur));
+      -webkit-backdrop-filter: blur(var(--blur));
+      border: none;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,0.06);
+      transition: var(--transition);
+    }
+    .glass:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255,255,255,0.1);
+    }
+    .glass--naranja {
+      background: rgba(230, 126, 34, 0.12);
+    }
+    .glass--naranja:hover {
+      box-shadow: var(--shadow-lg), 0 0 40px rgba(230, 126, 34, 0.1);
+    }
+    .glass--cobre {
+      background: rgba(160, 82, 45, 0.12);
+    }
+    .glass--cobre:hover {
+      box-shadow: var(--shadow-lg), 0 0 40px rgba(160, 82, 45, 0.1);
+    }
+    .glass--ambar {
+      background: rgba(255, 179, 71, 0.08);
+    }
+    .glass--ambar:hover {
+      box-shadow: var(--shadow-lg), 0 0 40px rgba(255, 179, 71, 0.1);
+    }
+    .glass--accent {
+      border: none;
+      border-left: 3px solid var(--naranja);
+    }
+
+    /* ── Grid layouts ── */
+    .cols-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+    .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .cols-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+    .cols-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.6rem; }
+
+    /* ── Tags/Badges ── */
+    .badge {
+      display: inline-block;
+      padding: 0.3rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .badge--naranja {
+      background: rgba(230, 126, 34, 0.2);
+      color: var(--naranja);
+      border: none;
+    }
+    .badge--cobre {
+      background: rgba(160, 82, 45, 0.2);
+      color: var(--ambar);
+      border: none;
+    }
+    .badge--ambar {
+      background: rgba(255, 179, 71, 0.18);
+      color: var(--ambar);
+      border: none;
+    }
+
+    /* ── Metric ── */
+    .metric-value {
+      font-size: 3.5rem;
+      font-weight: 900;
+      color: var(--naranja);
+      line-height: 1;
+      text-shadow: 0 0 30px rgba(230, 126, 34, 0.3);
+    }
+    .metric-label {
+      font-size: 0.85rem;
+      color: var(--white-60);
+      margin-top: 0.5rem;
+    }
+
+    /* ── Quote ── */
+    .quote-block {
+      border-left: 3px solid var(--naranja);
+      padding: 1rem 1.5rem;
+      margin: 1.5rem 0;
+      font-style: italic;
+      color: var(--white-80);
+      background: rgba(230, 126, 34, 0.06);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    }
+
+    /* ── Table ── */
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      padding: 0.7rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--white-10);
+      font-size: 0.9rem;
+    }
+    th {
+      color: var(--naranja);
+      font-weight: 600;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Divider slide ── */
+    .divider-num {
+      font-size: 6rem;
+      font-weight: 900;
+      color: var(--naranja);
+      opacity: 0.2;
+      line-height: 1;
+    }
+    .divider-title {
+      font-size: 2.8rem;
+      font-weight: 200;
+      color: var(--hueso);
+    }
+    .divider-title strong {
+      font-weight: 700;
+      color: var(--naranja);
+    }
+
+    /* ── Highlight text ── */
+    .text-naranja { color: var(--naranja); }
+    .text-ambar { color: var(--ambar); }
+    .text-cobre { color: var(--cobre); }
+    .text-dim { color: var(--white-60); }
+    .fw-200 { font-weight: 200; }
+    .fw-600 { font-weight: 600; }
+    .fw-700 { font-weight: 700; }
+    .fw-900 { font-weight: 900; }
+
+    /* ── Timeline ── */
+    .timeline { position: relative; padding-left: 2rem; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--naranja), var(--cobre), rgba(255,179,71,0.2));
+    }
+    .timeline-item { position: relative; padding: 1rem 0 1rem 1.5rem; }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2rem; top: 1.3rem;
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: var(--cobre);
+      border: 2px solid var(--naranja);
+    }
+    .timeline-item.active::before {
+      background: var(--naranja);
+      box-shadow: 0 0 16px rgba(230, 126, 34, 0.7);
+      width: 14px; height: 14px;
+      left: calc(-2rem - 2px);
+    }
+
+    /* ── Cycle diagram ── */
+    .cycle { display: flex; align-items: center; justify-content: center; gap: 0.5rem; flex-wrap: wrap; }
+    .cycle-step { padding: 0.8rem 1.5rem; border-radius: var(--radius-pill); font-weight: 600; font-size: 0.95rem; }
+    .cycle-arrow { color: var(--naranja); font-size: 1.5rem; font-weight: 300; }
+
+    /* ── Flow ── */
+    .flow-row { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .flow-box { padding: 1rem 1.5rem; border-radius: var(--radius-sm); text-align: center; min-width: 160px; }
+    .flow-arrow { color: var(--naranja); font-size: 2rem; font-weight: 300; }
+
+    /* ── Cinematic Animations ── */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes scaleIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { text-shadow: 0 0 40px rgba(230, 126, 34, 0.25); }
+      50% { text-shadow: 0 0 60px rgba(230, 126, 34, 0.4); }
+    }
+    @keyframes coverReveal {
+      from { opacity: 0; transform: translateY(60px) scale(0.95); filter: blur(10px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .sc {
+      opacity: 0;
+    }
+    .slide.visible .sc {
+      animation: fadeSlideUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .slide.visible .sc .glass,
+    .slide.visible .sc .flow-box,
+    .slide.visible .sc .cycle-step,
+    .slide.visible .sc .timeline-item {
+      opacity: 0;
+      animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .slide.visible .sc .badge {
+      opacity: 0;
+      animation: scaleIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Cover slide special */
+    #s1 .sc {
+      opacity: 1;
+    }
+    #s1 .cover-content {
+      animation: coverReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+    }
+    #s1 .cover-logo {
+      animation: fadeIn 1s ease 0s both;
+    }
+    #s1 .cover-badges .badge {
+      opacity: 0;
+      animation: scaleIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    #s1 .cover-badges .badge:nth-child(1) { animation-delay: 1.4s; }
+    #s1 .cover-badges .badge:nth-child(2) { animation-delay: 1.6s; }
+    #s1 .cover-badges .badge:nth-child(3) { animation-delay: 1.8s; }
+
+    /* ── Nav dots ── */
+    .nav-dots {
+      position: fixed;
+      right: 1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .nav-dot {
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: rgba(249, 249, 249, 0.15);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      padding: 0;
+    }
+    .nav-dot:hover, .nav-dot.active {
+      background: var(--naranja);
+      transform: scale(1.8);
+      box-shadow: 0 0 8px rgba(230, 126, 34, 0.5);
+    }
+
+    /* ── Progress bar ── */
+    .progress-bar {
+      position: fixed;
+      bottom: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--naranja), var(--ambar));
+      z-index: 100;
+      transition: width 0.4s ease;
+      box-shadow: 0 0 12px rgba(230, 126, 34, 0.4);
+    }
+
+    /* ── Slide counter ── */
+    .slide-counter {
+      position: fixed;
+      bottom: 1.2rem; right: 1.2rem;
+      font-size: 0.7rem;
+      font-weight: 500;
+      color: rgba(249, 249, 249, 0.25);
+      z-index: 100;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── Nav buttons ── */
+    .nav-btn {
+      position: fixed;
+      bottom: 1.2rem;
+      z-index: 100;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(10, 10, 10, 0.7);
+      backdrop-filter: blur(12px);
+      color: var(--white-60);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+    .nav-btn:hover {
+      color: var(--naranja);
+      box-shadow: 0 0 16px rgba(230, 126, 34, 0.3);
+      background: rgba(230, 126, 34, 0.15);
+    }
+    .nav-btn--prev { left: 1.2rem; }
+    .nav-btn--next { left: 3.8rem; }
+
+    /* ── Line icons ── */
+    .ico {
+      display: inline-block;
+      width: 1.1em;
+      height: 1.1em;
+      vertical-align: -0.15em;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .ico-lg {
+      width: 2.2rem;
+      height: 2.2rem;
+      stroke-width: 1.2;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      h1 { font-size: 2.2rem !important; }
+      h2 { font-size: 1.5rem; }
+      .divider-title { font-size: 1.8rem; }
+      .divider-num { font-size: 4rem; }
+      .cols-2, .cols-3, .cols-4, .cols-5 { grid-template-columns: 1fr; gap: 1rem; }
+      .sc { padding: 0 6%; }
+      p, li { font-size: 0.92rem; }
+      .metric-value { font-size: 2.5rem; }
+      .flow-row { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); }
+      .nav-dots { display: none; }
+      .particles { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav class="nav-dots" id="navDots" aria-label="Navegacion de diapositivas"></nav>
+<div class="slide-counter" id="slideCounter"></div>
+<div class="progress-bar" id="progressBar"></div>
+<button class="nav-btn nav-btn--prev" id="btnPrev" aria-label="Anterior"><svg class="ico" style="transform:rotate(180deg)"><use href="#ico-chevron-right"/></svg></button>
+<button class="nav-btn nav-btn--next" id="btnNext" aria-label="Siguiente"><svg class="ico"><use href="#ico-chevron-right"/></svg></button>
+
+<!-- Real SVG Logo Defs — from official EntendIA brand assets -->
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Isotipo real (stroke, usa currentColor) - viewBox 0 0 160 160 -->
+    <symbol id="isotipo" viewBox="0 0 160 160">
+      <path d="M61.63,71.83l45.62-.11c-4.82-11.84-15.45-20.67-26.98-23.74-13.86-3.7-27.66-.35-38.19,8.84-11.33-7.6-23.2-13.85-36.1-18.92C32.07,5.02,79.45-1.76,113.78,22.38c25.1,17.65,38.09,48.3,32.84,78.84h-57.97c-7.89-10.66-16.69-20.21-27.03-29.39Z" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="3"/>
+      <path d="M142.66,115.99c-5.32,14.26-14.49,26.61-27.02,36.07-4.54-12.66-9.92-24.37-17.01-36.06h44.03Z" fill="none" stroke="currentColor" stroke-miterlimit="10" stroke-width="3"/>
+    </symbol>
+    <!-- Line icons (24x24 viewBox, stroke-based) -->
+    <symbol id="ico-receipt" viewBox="0 0 24 24"><path d="M6 2l-2 2v18l3-2 3 2 3-2 3 2 3-2V4l-2-2H6z"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="12" y2="16"/></symbol>
+    <symbol id="ico-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,6 12,13 2,6"/></symbol>
+    <symbol id="ico-file-pen" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><path d="M12 18l-4 0"/><path d="M16 14l-8 0"/></symbol>
+    <symbol id="ico-clipboard" viewBox="0 0 24 24"><path d="M16 4h2a2 2 0 012 2v14a2 2 0 01-2 2H6a2 2 0 01-2-2V6a2 2 0 012-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></symbol>
+    <symbol id="ico-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></symbol>
+    <symbol id="ico-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></symbol>
+    <symbol id="ico-trending-up" viewBox="0 0 24 24"><polyline points="23,6 13.5,15.5 8.5,10.5 1,18"/><polyline points="17,6 23,6 23,12"/></symbol>
+    <symbol id="ico-coins" viewBox="0 0 24 24"><circle cx="9" cy="9" r="7"/><path d="M15 15a7 7 0 107-7"/><line x1="9" y1="6" x2="9" y2="12"/><line x1="6" y1="9" x2="12" y2="9"/></symbol>
+    <symbol id="ico-building" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="15" y1="10" x2="15" y2="10.01"/><line x1="9" y1="14" x2="9" y2="14.01"/><line x1="15" y1="14" x2="15" y2="14.01"/><path d="M10 22v-4h4v4"/></symbol>
+    <symbol id="ico-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></symbol>
+    <symbol id="ico-bolt" viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></symbol>
+    <symbol id="ico-cpu" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="1" x2="9" y2="4"/><line x1="15" y1="1" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="23"/><line x1="15" y1="20" x2="15" y2="23"/><line x1="20" y1="9" x2="23" y2="9"/><line x1="20" y1="14" x2="23" y2="14"/><line x1="1" y1="9" x2="4" y2="9"/><line x1="1" y1="14" x2="4" y2="14"/></symbol>
+    <symbol id="ico-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></symbol>
+    <symbol id="ico-pencil" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol>
+    <symbol id="ico-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></symbol>
+    <symbol id="ico-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></symbol>
+    <symbol id="ico-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></symbol>
+    <symbol id="ico-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="ico-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol>
+    <symbol id="ico-refresh" viewBox="0 0 24 24"><polyline points="23,4 23,10 17,10"/><polyline points="1,20 1,14 7,14"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></symbol>
+    <symbol id="ico-play" viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></symbol>
+    <symbol id="ico-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol>
+    <symbol id="ico-lightbulb" viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 00-4 12.7V17h8v-2.3A7 7 0 0012 2z"/></symbol>
+    <symbol id="ico-git-merge" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 21V9a9 9 0 009 9"/></symbol>
+    <symbol id="ico-check" viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></symbol>
+    <symbol id="ico-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+    <symbol id="ico-handshake" viewBox="0 0 24 24"><path d="M20 11l-5-5-4.5 4.5L7 7 2 12"/><path d="M22 13l-5 5-3-3-4 4-6-6"/></symbol>
+    <symbol id="ico-arrow-right" viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12,5 19,12 12,19"/></symbol>
+    <symbol id="ico-chevron-right" viewBox="0 0 24 24"><polyline points="9,6 15,12 9,18"/></symbol>
+    <symbol id="ico-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="ico-bar-chart" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></symbol>
+    <symbol id="ico-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+    <!-- Logotipo real "entendia" (fill, usa currentColor) - viewBox 0 0 340.6 160 -->
+    <symbol id="logo-entendia" viewBox="0 0 340.6 160">
+      <path d="M33.05,99.38c3.37,0,6.35-.9,8.94-2.69,2.58-1.79,4.48-4.19,5.7-7.2h4.35c-.69,2.01-1.65,3.85-2.89,5.54-1.24,1.69-2.69,3.14-4.35,4.35-1.66,1.21-3.49,2.18-5.5,2.89-2,.71-4.09,1.07-6.25,1.07-2.8,0-5.39-.51-7.79-1.54-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79s.51-5.33,1.54-7.75c1.03-2.43,2.43-4.52,4.19-6.29,1.77-1.77,3.85-3.16,6.25-4.19,2.4-1.03,5-1.54,7.79-1.54s5.33.51,7.75,1.54c2.43,1.03,4.52,2.43,6.29,4.19,1.77,1.77,3.16,3.86,4.19,6.29,1.03,2.43,1.54,5.01,1.54,7.75v1.98H17.23c.32,2,.94,3.85,1.86,5.54.92,1.69,2.1,3.14,3.52,4.35,1.42,1.21,3.02,2.18,4.79,2.89,1.77.71,3.65,1.07,5.66,1.07ZM33.05,67.74c-2.01,0-3.89.36-5.66,1.07-1.77.71-3.36,1.68-4.79,2.89-1.42,1.21-2.6,2.68-3.52,4.39-.92,1.71-1.54,3.55-1.86,5.5h31.64c-.32-1.95-.94-3.78-1.86-5.5-.92-1.71-2.1-3.18-3.52-4.39-1.42-1.21-3.03-2.18-4.83-2.89-1.79-.71-3.67-1.07-5.62-1.07Z" fill="currentColor"/>
+      <path d="M77.35,63.78c2.69,0,5.22.53,7.59,1.58,2.37,1.06,4.47,2.49,6.29,4.31s3.26,3.92,4.31,6.29c1.05,2.37,1.58,4.9,1.58,7.59v19.78h-3.96v-19.78c0-2.16-.42-4.2-1.27-6.13-.84-1.92-1.98-3.6-3.4-5.02-1.42-1.42-3.1-2.56-5.02-3.4-1.93-.84-3.97-1.27-6.13-1.27s-4.21.42-6.13,1.27c-1.93.84-3.6,1.98-5.02,3.4-1.42,1.42-2.56,3.1-3.4,5.02-.84,1.93-1.27,3.97-1.27,6.13v19.78h-3.96v-19.78c0-2.69.51-5.22,1.54-7.59,1.03-2.37,2.43-4.47,4.19-6.29,1.77-1.82,3.85-3.26,6.25-4.31,2.4-1.05,5-1.58,7.79-1.58Z" fill="currentColor"/>
+      <path d="M141.43,83.56c0,2.8-.53,5.39-1.58,7.79-1.06,2.4-2.49,4.48-4.31,6.25-1.82,1.77-3.92,3.16-6.29,4.19-2.37,1.03-4.9,1.54-7.59,1.54s-5.39-.51-7.79-1.54c-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79v-25.71h3.96v13.84h10.68v3.96h-10.68v7.91c0,2.16.42,4.21,1.27,6.13.84,1.93,1.98,3.6,3.4,5.02,1.42,1.42,3.1,2.56,5.02,3.4,1.92.84,3.97,1.27,6.13,1.27s4.2-.42,6.13-1.27c1.92-.84,3.6-1.98,5.02-3.4s2.56-3.1,3.4-5.02c.84-1.92,1.27-3.97,1.27-6.13h3.96Z" fill="currentColor"/>
+      <path d="M165.95,99.38c3.37,0,6.35-.9,8.94-2.69,2.58-1.79,4.48-4.19,5.7-7.2h4.35c-.69,2.01-1.65,3.85-2.89,5.54-1.24,1.69-2.69,3.14-4.35,4.35-1.66,1.21-3.49,2.18-5.5,2.89-2,.71-4.09,1.07-6.25,1.07-2.8,0-5.39-.51-7.79-1.54-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79s.51-5.33,1.54-7.75c1.03-2.43,2.43-4.52,4.19-6.29s3.85-3.16,6.25-4.19c2.4-1.03,5-1.54,7.79-1.54s5.33.51,7.75,1.54c2.43,1.03,4.52,2.43,6.29,4.19,1.77,1.77,3.16,3.86,4.19,6.29,1.03,2.43,1.54,5.01,1.54,7.75v1.98h-35.6c.32,2,.94,3.85,1.86,5.54.92,1.69,2.1,3.14,3.52,4.35,1.42,1.21,3.02,2.18,4.79,2.89,1.77.71,3.65,1.07,5.66,1.07ZM165.95,67.74c-2.01,0-3.89.36-5.66,1.07-1.77.71-3.36,1.68-4.79,2.89-1.42,1.21-2.6,2.68-3.52,4.39-.92,1.71-1.54,3.55-1.86,5.5h31.64c-.32-1.95-.94-3.78-1.86-5.5-.92-1.71-2.1-3.18-3.52-4.39-1.42-1.21-3.03-2.18-4.83-2.89-1.79-.71-3.67-1.07-5.62-1.07Z" fill="currentColor"/>
+      <path d="M210.25,63.78c2.69,0,5.22.53,7.59,1.58,2.37,1.06,4.47,2.49,6.29,4.31s3.26,3.92,4.31,6.29c1.05,2.37,1.58,4.9,1.58,7.59v19.78h-3.96v-19.78c0-2.16-.42-4.2-1.27-6.13-.84-1.92-1.98-3.6-3.4-5.02-1.42-1.42-3.1-2.56-5.02-3.4-1.93-.84-3.97-1.27-6.13-1.27s-4.21.42-6.13,1.27c-1.93.84-3.6,1.98-5.02,3.4-1.42,1.42-2.56,3.1-3.4,5.02-.84,1.93-1.27,3.97-1.27,6.13v19.78h-3.96v-19.78c0-2.69.51-5.22,1.54-7.59,1.03-2.37,2.43-4.47,4.19-6.29,1.77-1.82,3.85-3.26,6.25-4.31,2.4-1.05,5-1.58,7.79-1.58Z" fill="currentColor"/>
+      <path d="M234.77,83.56c0-2.74.51-5.33,1.54-7.75,1.03-2.43,2.43-4.52,4.19-6.29,1.77-1.77,3.85-3.16,6.25-4.19,2.4-1.03,5-1.54,7.79-1.54,3.16,0,6.14.73,8.94,2.18,2.79,1.45,5.09,3.36,6.88,5.74v-15.03h3.96v26.9c0,2.8-.51,5.39-1.54,7.79-1.03,2.4-2.43,4.48-4.19,6.25-1.77,1.77-3.86,3.16-6.29,4.19-2.43,1.03-5.01,1.54-7.75,1.54s-5.39-.51-7.79-1.54c-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79ZM238.73,83.56c0,2.16.42,4.21,1.27,6.13.84,1.93,1.98,3.6,3.4,5.02,1.42,1.42,3.1,2.56,5.02,3.4,1.92.84,3.97,1.27,6.13,1.27s4.2-.42,6.13-1.27c1.92-.84,3.6-1.98,5.02-3.4,1.42-1.42,2.56-3.1,3.4-5.02.84-1.92,1.27-3.97,1.27-6.13s-.42-4.2-1.27-6.13c-.84-1.92-1.98-3.6-3.4-5.02-1.42-1.42-3.1-2.56-5.02-3.4-1.93-.84-3.97-1.27-6.13-1.27s-4.21.42-6.13,1.27c-1.93.84-3.6,1.98-5.02,3.4-1.42,1.42-2.56,3.1-3.4,5.02-.84,1.93-1.27,3.97-1.27,6.13Z" fill="currentColor"/>
+      <path d="M279.07,60.62v-3.96h3.96v3.96h-3.96ZM279.07,103.34v-39.55h3.96v39.55h-3.96Z" fill="currentColor"/>
+      <path d="M307.55,63.78c2.74,0,5.33.51,7.75,1.54,2.43,1.03,4.52,2.43,6.29,4.19,1.77,1.77,3.16,3.86,4.19,6.29,1.03,2.43,1.54,5.01,1.54,7.75v19.78h-3.96v-7.91c-1.79,2.37-4.09,4.28-6.88,5.73-2.8,1.45-5.77,2.18-8.94,2.18-2.8,0-5.39-.51-7.79-1.54-2.4-1.03-4.48-2.43-6.25-4.19-1.77-1.77-3.16-3.85-4.19-6.25-1.03-2.4-1.54-5-1.54-7.79s.51-5.33,1.54-7.75c1.03-2.43,2.43-4.52,4.19-6.29s3.85-3.16,6.25-4.19c2.4-1.03,5-1.54,7.79-1.54ZM307.55,99.38c2.16,0,4.2-.42,6.13-1.27,1.92-.84,3.6-1.98,5.02-3.4s2.56-3.1,3.4-5.02c.84-1.92,1.27-3.97,1.27-6.13s-.42-4.2-1.27-6.13c-.84-1.92-1.98-3.6-3.4-5.02-1.42-1.42-3.1-2.56-5.02-3.4-1.93-.84-3.97-1.27-6.13-1.27s-4.21.42-6.13,1.27c-1.93.84-3.6,1.98-5.02,3.4-1.42,1.42-2.56,3.1-3.4,5.02-.84,1.93-1.27,3.97-1.27,6.13s.42,4.21,1.27,6.13c.84,1.93,1.98,3.6,3.4,5.02,1.42,1.42,3.1,2.56,5.02,3.4,1.92.84,3.97,1.27,6.13,1.27Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 1: PORTADA -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-gradient has-shader" id="s1">
+  <canvas class="shader-canvas" id="shader-eclipse-glow"></canvas>
+  <div class="sc" style="text-align:center;">
+    <div class="cover-logo" style="margin-bottom:2.5rem;">
+      <svg style="width:260px;height:auto;color:#fff;filter:drop-shadow(0 4px 24px rgba(0,0,0,0.5));"><use href="#logo-entendia"/></svg>
+    </div>
+    <div class="cover-content">
+      <div style="display:inline-block;padding:2.5rem 3.5rem;border-radius:var(--radius);background:rgba(0,0,0,0.55);backdrop-filter:blur(50px);-webkit-backdrop-filter:blur(50px);box-shadow:0 16px 48px rgba(0,0,0,0.6),inset 0 1px 0 rgba(255,255,255,0.08);">
+        <h1 style="font-size:3.8rem;color:#ffffff;margin-bottom:0.5rem;text-shadow:0 2px 20px rgba(0,0,0,0.8);">IA para <strong>Directivos</strong></h1>
+        <p style="font-size:1.4rem;color:rgba(255,255,255,0.95);font-weight:200;margin-bottom:0.3rem;text-shadow:0 1px 10px rgba(0,0,0,0.6);">De la <strong style="font-weight:700;color:#FFB347;">fricci&oacute;n</strong> al primer <strong style="font-weight:700;color:#FFB347;">Skill</strong></p>
+        <p style="font-size:0.95rem;color:rgba(255,255,255,0.6);margin-bottom:0;">Semana 1</p>
+      </div>
+    </div>
+    <div class="cover-badges" style="margin-top:2rem;display:flex;gap:0.8rem;justify-content:center;flex-wrap:wrap;">
+      <span class="badge" style="background:rgba(255,255,255,0.1);color:#fff;backdrop-filter:blur(10px);">Agent Skills</span>
+      <span class="badge" style="background:rgba(255,255,255,0.1);color:#fff;backdrop-filter:blur(10px);">Automatizaci&oacute;n</span>
+      <span class="badge" style="background:rgba(255,255,255,0.1);color:#fff;backdrop-filter:blur(10px);">ROI Medible</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 2: EL MOMENTO IA -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s2">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="sc">
+    <h2>El momento IA &mdash; Por qu&eacute; ahora</h2>
+    <div class="cols-3">
+      <div class="glass glass--naranja" style="text-align:center;padding:2rem;">
+        <div class="metric-value" data-count="85">0</div>
+        <div style="font-size:1.5rem;font-weight:900;color:var(--naranja);">%</div>
+        <div class="metric-label">de los CEOs priorizan la IA en 2025-2026</div>
+      </div>
+      <div class="glass glass--cobre" style="text-align:center;padding:2rem;">
+        <div class="metric-value" data-count="40">0</div>
+        <div style="font-size:1.5rem;font-weight:900;color:var(--naranja);">%</div>
+        <div class="metric-label">de las tareas directivas son automatizables hoy</div>
+      </div>
+      <div class="glass glass--ambar" style="text-align:center;padding:2rem;">
+        <div class="metric-value" style="color:var(--ambar);text-shadow:0 0 30px rgba(255,179,71,0.3);" data-count="2026">0</div>
+        <div class="metric-label">Punto de inflexi&oacute;n de los agentes IA</div>
+      </div>
+    </div>
+    <div class="quote-block" style="margin-top:2rem;">
+      &laquo;Los agentes de IA no sustituyen personas; sustituyen las tareas que nadie deber&iacute;a estar haciendo.&raquo;
+    </div>
+    <p class="text-dim" style="font-size:0.75rem;margin-top:1rem;">Fuentes: McKinsey Global Survey 2025 &middot; Gartner AI Hype Cycle &middot; Deloitte AI Institute</p>
+  </div>
+</section>
+
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 4: LAS 6 CATEGORÍAS DE FRICCIÓN -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s3">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="sc">
+    <h2>Las 6 categor&iacute;as de <span style="font-weight:200;color:var(--hueso);">fricci&oacute;n</span></h2>
+    <div class="cols-3">
+      <div class="glass glass--naranja" style="padding:1.5rem;">
+        <h4>1. Creaci&oacute;n repetitiva</h4>
+        <p style="font-style:italic;font-size:0.85rem;">&laquo;Cada lunes hago el mismo informe&raquo;</p>
+        <div style="margin-top:0.8rem;font-size:0.78rem;">
+          <p style="color:#ff8787;"><svg class="ico"><use href="#ico-trending-up"/></svg> Gasto: 3h/sem en tareas que no aportan valor</p>
+          <p style="color:#8ce99a;"><svg class="ico"><use href="#ico-coins"/></svg> Ingreso: propuestas m&aacute;s r&aacute;pidas = m&aacute;s clientes atendidos</p>
+        </div>
+      </div>
+      <div class="glass glass--cobre" style="padding:1.5rem;">
+        <h4>2. Inconsistencia</h4>
+        <p style="font-style:italic;font-size:0.85rem;">&laquo;Cada comercial hace propuestas a su manera&raquo;</p>
+        <div style="margin-top:0.8rem;font-size:0.78rem;">
+          <p style="color:#ff8787;"><svg class="ico"><use href="#ico-trending-up"/></svg> Gasto: retrabajos y correcciones por falta de est&aacute;ndar</p>
+          <p style="color:#8ce99a;"><svg class="ico"><use href="#ico-coins"/></svg> Ingreso: imagen profesional uniforme = m&aacute;s conversi&oacute;n</p>
+        </div>
+      </div>
+      <div class="glass glass--ambar" style="padding:1.5rem;">
+        <h4>3. B&uacute;squeda y an&aacute;lisis</h4>
+        <p style="font-style:italic;font-size:0.85rem;">&laquo;Paso 1h buscando el dato&raquo;</p>
+        <div style="margin-top:0.8rem;font-size:0.78rem;">
+          <p style="color:#ff8787;"><svg class="ico"><use href="#ico-trending-up"/></svg> Gasto: horas de directivos buscando en lugar de decidiendo</p>
+          <p style="color:#8ce99a;"><svg class="ico"><use href="#ico-coins"/></svg> Ingreso: decisiones m&aacute;s r&aacute;pidas = oportunidades que no se escapan</p>
+        </div>
+      </div>
+      <div class="glass glass--naranja" style="padding:1.5rem;">
+        <h4>4. Coordinaci&oacute;n</h4>
+        <p style="font-style:italic;font-size:0.85rem;">&laquo;Me paso el d&iacute;a pidiendo actualizaciones&raquo;</p>
+        <div style="margin-top:0.8rem;font-size:0.78rem;">
+          <p style="color:#ff8787;"><svg class="ico"><use href="#ico-trending-up"/></svg> Gasto: reuniones y emails innecesarios entre departamentos</p>
+          <p style="color:#8ce99a;"><svg class="ico"><use href="#ico-coins"/></svg> Ingreso: entregas m&aacute;s r&aacute;pidas al cliente = mayor satisfacci&oacute;n</p>
+        </div>
+      </div>
+      <div class="glass glass--cobre" style="padding:1.5rem;">
+        <h4>5. Conocimiento atrapado</h4>
+        <p style="font-style:italic;font-size:0.85rem;">&laquo;Solo Fulanito sabe hacer eso&raquo;</p>
+        <div style="margin-top:0.8rem;font-size:0.78rem;">
+          <p style="color:#ff8787;"><svg class="ico"><use href="#ico-trending-up"/></svg> Gasto: riesgo de par&aacute;lisis si alguien se va o enferma</p>
+          <p style="color:#8ce99a;"><svg class="ico"><use href="#ico-coins"/></svg> Ingreso: cualquier persona puede cerrar la venta o ejecutar</p>
+        </div>
+      </div>
+      <div class="glass glass--ambar" style="padding:1.5rem;">
+        <h4>6. Escalabilidad</h4>
+        <p style="font-style:italic;font-size:0.85rem;">&laquo;Si cogemos 5 clientes m&aacute;s, no damos abasto&raquo;</p>
+        <div style="margin-top:0.8rem;font-size:0.78rem;">
+          <p style="color:#ff8787;"><svg class="ico"><use href="#ico-trending-up"/></svg> Gasto: contratar personal para absorber volumen</p>
+          <p style="color:#8ce99a;"><svg class="ico"><use href="#ico-coins"/></svg> Ingreso: crecer sin coste proporcional = m&aacute;s margen</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 5: TU EMPRESA COMO SISTEMA -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-warm" id="s3">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="sc">
+    <h2>Tu empresa como <span style="font-weight:200;color:var(--hueso);">sistema</span></h2>
+    <div class="cols-2">
+      <div class="glass" style="padding:2rem;">
+        <div style="font-weight:700;font-size:1.1rem;margin-bottom:1rem;color:var(--naranja);"><svg class="ico"><use href="#ico-building"/></svg> Mi Empresa</div>
+        <div style="padding-left:1.5rem;border-left:2px solid rgba(230,126,34,0.3);">
+          <div style="padding:0.4rem 0;color:var(--white-80);"><svg class="ico"><use href="#ico-folder"/></svg> Clientes</div>
+          <div style="padding:0.4rem 0;color:var(--white-80);"><svg class="ico"><use href="#ico-folder"/></svg> Operaciones</div>
+          <div style="padding:0.4rem 0;color:var(--white-80);"><svg class="ico"><use href="#ico-folder"/></svg> Finanzas</div>
+          <div style="padding:0.4rem 0;color:var(--white-80);"><svg class="ico"><use href="#ico-folder"/></svg> RRHH</div>
+          <div style="padding:0.4rem 0;color:var(--white-80);"><svg class="ico"><use href="#ico-folder"/></svg> Productos</div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--white-60);margin-top:1rem;">Cada &aacute;rea = una carpeta con su conocimiento</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:1rem;">
+        <div class="glass glass--accent">
+          <h4>Carpetas = &Aacute;reas de negocio</h4>
+          <p>Cada departamento tiene su espacio organizado con su informaci&oacute;n espec&iacute;fica.</p>
+        </div>
+        <div class="glass glass--accent">
+          <h4>Documentos = Conocimiento</h4>
+          <p>Plantillas, procesos, pol&iacute;ticas, gu&iacute;as: todo lo que vuestra empresa sabe.</p>
+        </div>
+        <div class="glass glass--accent">
+          <h4>Datos = M&eacute;tricas</h4>
+          <p>Ventas, costes, KPIs: los n&uacute;meros que impulsan las decisiones.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 5: EJEMPLO REAL — El filesystem de Indaws -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s3">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="sc">
+    <h2>Ejemplo real &mdash; <span class="fw-200" style="color:var(--hueso);">El filesystem de Indaws</span></h2>
+    <p style="font-size:1.05rem;color:var(--white-80);margin-bottom:1.5rem;">As&iacute; est&aacute; organizada nuestra empresa. Cada departamento tiene su agente con Skills espec&iacute;ficos.</p>
+    <div class="glass" style="padding:1.5rem;background:rgba(0,0,0,0.3);margin-bottom:1.5rem;">
+      <div style="font-size:0.82rem;line-height:2;font-family:monospace;">
+        <div><span style="color:var(--naranja);font-weight:700;"><svg class="ico"><use href="#ico-building"/></svg> Agents/</span></div>
+        <div style="padding-left:1.2rem;display:flex;align-items:baseline;gap:0.5rem;flex-wrap:wrap;">
+          <span style="color:var(--ambar);min-width:190px;"><svg class="ico"><use href="#ico-folder"/></svg> ai-claude-sales/</span>
+          <span style="color:var(--white-40);font-size:0.75rem;">call-prep &middot; crm-health-monitor &middot; competitive-intelligence</span>
+        </div>
+        <div style="padding-left:1.2rem;display:flex;align-items:baseline;gap:0.5rem;flex-wrap:wrap;">
+          <span style="color:var(--ambar);min-width:190px;"><svg class="ico"><use href="#ico-folder"/></svg> ai-claude-consultant/</span>
+          <span style="color:var(--white-40);font-size:0.75rem;">odoo-flow-tester &middot; odoo-module-documenter &middot; project-plan</span>
+        </div>
+        <div style="padding-left:1.2rem;display:flex;align-items:baseline;gap:0.5rem;flex-wrap:wrap;">
+          <span style="color:var(--ambar);min-width:190px;"><svg class="ico"><use href="#ico-folder"/></svg> ai-claude-developer/</span>
+          <span style="color:var(--white-40);font-size:0.75rem;">dev-assistant &middot; odoo-carrier-creator &middot; indaws-data-import</span>
+        </div>
+        <div style="padding-left:1.2rem;display:flex;align-items:baseline;gap:0.5rem;flex-wrap:wrap;">
+          <span style="color:var(--ambar);min-width:190px;"><svg class="ico"><use href="#ico-folder"/></svg> ai-claude-marketing/</span>
+          <span style="color:var(--white-40);font-size:0.75rem;">content-creation &middot; campaign-planning &middot; competitive-analysis</span>
+        </div>
+        <div style="padding-left:1.2rem;display:flex;align-items:baseline;gap:0.5rem;flex-wrap:wrap;">
+          <span style="color:var(--ambar);min-width:190px;"><svg class="ico"><use href="#ico-folder"/></svg> ai-claude-hr/</span>
+          <span style="color:var(--white-40);font-size:0.75rem;">hr-onboarding &middot; hr-leave-attendance &middot; hr-people-report</span>
+        </div>
+        <div style="padding-left:1.2rem;display:flex;align-items:baseline;gap:0.5rem;flex-wrap:wrap;">
+          <span style="color:var(--ambar);min-width:190px;"><svg class="ico"><use href="#ico-folder"/></svg> ai-claude-management/</span>
+          <span style="color:var(--white-40);font-size:0.75rem;">payroll-accounting</span>
+        </div>
+      </div>
+    </div>
+    <!-- Capas reales -->
+    <div class="cols-3" style="gap:1rem;">
+      <div class="glass glass--accent" style="padding:1rem;">
+        <h4 style="font-size:0.85rem;"><svg class="ico"><use href="#ico-file"/></svg> CLAUDE.md por rol</h4>
+        <p style="font-size:0.78rem;">Cada agente tiene su contexto y reglas de departamento.</p>
+      </div>
+      <div class="glass glass--accent" style="padding:1rem;">
+        <h4 style="font-size:0.85rem;"><svg class="ico"><use href="#ico-shield"/></svg> Hook: secret-scanner</h4>
+        <p style="font-size:0.78rem;">Escanea cada acci&oacute;n para evitar filtraci&oacute;n de credenciales.</p>
+      </div>
+      <div class="glass glass--accent" style="padding:1rem;">
+        <h4 style="font-size:0.85rem;"><svg class="ico"><use href="#ico-gear"/></svg> MCP: Odoo + Drive</h4>
+        <p style="font-size:0.78rem;">Conectores directos a nuestras herramientas de negocio.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 7: LA ARQUITECTURA — 5 capas -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s3">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="sc">
+    <h2>La arquitectura completa &mdash; <span class="fw-900">5 capas</span></h2>
+    <p style="font-size:1.1rem;color:var(--white-80);margin-bottom:2rem;">Pensad en un edificio. Cada planta a&ntilde;ade capacidad.</p>
+    <div style="display:flex;flex-direction:column;gap:0.5rem;">
+      <div style="display:flex;align-items:center;padding:1rem 2rem;border-radius:var(--radius-sm);background:linear-gradient(90deg,rgba(230,126,34,0.25),rgba(230,126,34,0.05));backdrop-filter:blur(20px);">
+        <span style="min-width:100px;font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--naranja);font-weight:700;">Capa 5</span>
+        <span style="font-size:1.1rem;font-weight:700;flex:1;">Cat&aacute;logo de Skills</span>
+        <span style="font-size:0.85rem;color:var(--white-60);">Miles de Skills, carga solo el que necesita</span>
+      </div>
+      <div style="display:flex;align-items:center;padding:1rem 2rem;border-radius:var(--radius-sm);background:linear-gradient(90deg,rgba(160,82,45,0.25),rgba(160,82,45,0.05));backdrop-filter:blur(20px);">
+        <span style="min-width:100px;font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--ambar);font-weight:700;">Capa 4</span>
+        <span style="font-size:1.1rem;font-weight:700;flex:1;">Hooks (Reglas)</span>
+        <span style="font-size:0.85rem;color:var(--white-60);">Controles infranqueables que la IA nunca salta</span>
+      </div>
+      <div style="display:flex;align-items:center;padding:1rem 2rem;border-radius:var(--radius-sm);background:linear-gradient(90deg,rgba(255,179,71,0.25),rgba(255,179,71,0.05));backdrop-filter:blur(20px);">
+        <span style="min-width:100px;font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--ambar);font-weight:700;">Capa 3</span>
+        <span style="font-size:1.1rem;font-weight:700;flex:1;">Skills</span>
+        <span style="font-size:0.85rem;color:var(--white-60);">Conocimiento empaquetado y reutilizable</span>
+      </div>
+      <div style="display:flex;align-items:center;padding:1rem 2rem;border-radius:var(--radius-sm);background:linear-gradient(90deg,rgba(230,126,34,0.18),rgba(230,126,34,0.03));backdrop-filter:blur(20px);">
+        <span style="min-width:100px;font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--naranja);font-weight:700;">Capa 2</span>
+        <span style="font-size:1.1rem;font-weight:700;flex:1;">Motor IA (LLM)</span>
+        <span style="font-size:0.85rem;color:var(--white-60);">Claude, GPT, Gemini&hellip; El cerebro que razona</span>
+      </div>
+      <div style="display:flex;align-items:center;padding:1rem 2rem;border-radius:var(--radius-sm);background:linear-gradient(90deg,rgba(160,82,45,0.18),rgba(160,82,45,0.03));backdrop-filter:blur(20px);">
+        <span style="min-width:100px;font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--ambar);font-weight:700;">Capa 1</span>
+        <span style="font-size:1.1rem;font-weight:700;flex:1;">MCP (Protocolo)</span>
+        <span style="font-size:0.85rem;color:var(--white-60);">Conexi&oacute;n est&aacute;ndar a CRM, ERP, email, APIs</span>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;padding:1rem 1.5rem;border-left:3px solid var(--naranja);background:rgba(230,126,34,0.08);border-radius:0 var(--radius-sm) var(--radius-sm) 0;">
+      <p style="font-size:0.95rem;color:var(--hueso);margin:0;"><strong>Analog&iacute;a:</strong> La Capa 1 es el enchufe (conexi&oacute;n). La Capa 2 es el motor. La Capa 3 es el manual de trabajo. La Capa 4 son las normas de seguridad. La Capa 5 es la biblioteca completa.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 8: ¿QUÉ ES UN SKILL? -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-warm" id="s3">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="sc">
+    <h2>&iquest;Qu&eacute; es un <span class="fw-900">Skill</span>?</h2>
+    <p style="font-size:1.05rem;color:var(--hueso);margin-bottom:0.8rem;">Un Skill es conocimiento empaquetado. Pensad en la ficha de un puesto de trabajo, pero para la IA.</p>
+    <div class="cols-2" style="gap:2rem;margin-bottom:1.2rem;">
+      <div class="glass glass--naranja" style="padding:1.2rem 1.5rem;">
+        <h4 style="color:var(--naranja);margin-bottom:0.6rem;font-size:0.9rem;"><svg class="ico"><use href="#ico-folder"/></svg> Anatom&iacute;a de un Skill</h4>
+        <div style="background:rgba(0,0,0,0.35);border-radius:var(--radius-sm);padding:0.8rem 1rem;font-size:0.85rem;line-height:1.7;">
+          <div><span style="color:var(--naranja);font-weight:700;">generador-propuestas/</span></div>
+          <div style="padding-left:1.2rem;"><span style="color:var(--ambar);">SKILL.md</span> <span style="color:var(--white-60);">&larr; instrucciones</span></div>
+          <div style="padding-left:1.2rem;"><span style="color:var(--ambar);">scripts/</span> <span style="color:var(--white-60);">&larr; automatizaci&oacute;n</span></div>
+          <div style="padding-left:1.2rem;"><span style="color:var(--ambar);">references/</span> <span style="color:var(--white-60);">&larr; contexto</span></div>
+          <div style="padding-left:1.2rem;"><span style="color:var(--ambar);">assets/</span> <span style="color:var(--white-60);">&larr; plantillas</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:0.6rem;">
+        <div class="glass glass--accent" style="padding:0.6rem 1rem;">
+          <h4 style="font-size:0.85rem;"><svg class="ico"><use href="#ico-pencil"/></svg> SKILL.md = El prompt</h4>
+          <p style="font-size:0.8rem;">Instrucciones: qu&eacute; hacer, c&oacute;mo hacerlo, qu&eacute; formato usar.</p>
+        </div>
+        <div class="glass glass--accent" style="padding:0.6rem 1rem;">
+          <h4 style="font-size:0.85rem;"><svg class="ico"><use href="#ico-gear"/></svg> scripts/ = Automatizaci&oacute;n</h4>
+          <p style="font-size:0.8rem;">Llamadas a APIs, procesamiento de datos, integraciones.</p>
+        </div>
+        <div class="glass glass--accent" style="padding:0.6rem 1rem;">
+          <h4 style="font-size:0.85rem;"><svg class="ico"><use href="#ico-book"/></svg> references/ = Contexto</h4>
+          <p style="font-size:0.8rem;">Reglas, glosarios, gu&iacute;as de estilo, pol&iacute;ticas.</p>
+        </div>
+        <div class="glass glass--accent" style="padding:0.6rem 1rem;">
+          <h4 style="font-size:0.85rem;"><svg class="ico"><use href="#ico-file"/></svg> assets/ = Plantillas</h4>
+          <p style="font-size:0.8rem;">Plantillas .docx, .xlsx, im&aacute;genes, recursos.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 tipos de Skills para tu empresa -->
+    <p style="text-align:center;font-size:0.9rem;color:var(--naranja);font-weight:600;margin-bottom:0.8rem;">5 tipos de Skills para tu empresa</p>
+    <div class="cols-5">
+      <div class="glass" style="padding:0.8rem 0.5rem;text-align:center;">
+        <div style="color:var(--naranja);margin-bottom:0.3rem;"><svg class="ico" style="width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-refresh"/></svg></div>
+        <h4 style="font-size:0.7rem;color:var(--naranja);margin-bottom:0.2rem;line-height:1.3;">Automatizar tareas</h4>
+        <p style="font-size:0.65rem;color:var(--white-60);line-height:1.3;">Propuestas, informes, standups</p>
+      </div>
+      <div class="glass" style="padding:0.8rem 0.5rem;text-align:center;">
+        <div style="color:var(--ambar);margin-bottom:0.3rem;"><svg class="ico" style="width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-shield"/></svg></div>
+        <h4 style="font-size:0.7rem;color:var(--ambar);margin-bottom:0.2rem;line-height:1.3;">Verificar calidad</h4>
+        <p style="font-size:0.65rem;color:var(--white-60);line-height:1.3;">Revisar antes de enviar</p>
+      </div>
+      <div class="glass" style="padding:0.8rem 0.5rem;text-align:center;">
+        <div style="color:var(--naranja);margin-bottom:0.3rem;"><svg class="ico" style="width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-bar-chart"/></svg></div>
+        <h4 style="font-size:0.7rem;color:var(--naranja);margin-bottom:0.2rem;line-height:1.3;">Analizar datos</h4>
+        <p style="font-size:0.65rem;color:var(--white-60);line-height:1.3;">Dashboards, alertas, informes</p>
+      </div>
+      <div class="glass" style="padding:0.8rem 0.5rem;text-align:center;">
+        <div style="color:var(--ambar);margin-bottom:0.3rem;"><svg class="ico" style="width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-cpu"/></svg></div>
+        <h4 style="font-size:0.7rem;color:var(--ambar);margin-bottom:0.2rem;line-height:1.3;">Conectar herramientas</h4>
+        <p style="font-size:0.65rem;color:var(--white-60);line-height:1.3;">CRM, email, ERP, BBDD</p>
+      </div>
+      <div class="glass" style="padding:0.8rem 0.5rem;text-align:center;">
+        <div style="color:var(--naranja);margin-bottom:0.3rem;"><svg class="ico" style="width:1.4rem;height:1.4rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-book"/></svg></div>
+        <h4 style="font-size:0.7rem;color:var(--naranja);margin-bottom:0.2rem;line-height:1.3;">Base de conocimiento</h4>
+        <p style="font-size:0.65rem;color:var(--white-60);line-height:1.3;">Procesos y know-how</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 9: CÓMO CARGA LA IA LOS SKILLS -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s3">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="sc">
+    <h2>La IA carga <span class="fw-200" style="color:var(--hueso);">solo lo que necesita</span></h2>
+    <p style="font-size:1.1rem;color:var(--white-80);margin-bottom:2rem;">No lee todo el manual cada vez. Busca, encuentra y carga solo el Skill relevante.</p>
+    <div style="display:flex;gap:1.5rem;align-items:stretch;">
+      <div class="glass glass--naranja" style="flex:1;text-align:center;padding:2rem 1.5rem;">
+        <h4 style="color:var(--naranja);font-size:1.1rem;">Nivel 1: &Iacute;ndice</h4>
+        <p style="font-size:0.85rem;margin-top:0.8rem;">Solo el nombre y la descripci&oacute;n corta del Skill.</p>
+        <div style="margin-top:1rem;padding:0.6rem;background:rgba(0,0,0,0.35);border-radius:8px;font-size:0.75rem;color:var(--white-60);">nombre: generador-propuestas<br>uso: crear propuestas comerciales</div>
+        <span class="badge badge--naranja" style="margin-top:0.8rem;display:inline-block;">~50 palabras</span>
+      </div>
+      <div style="display:flex;align-items:center;color:var(--naranja);"><svg class="ico" style="width:1.5rem;height:1.5rem"><use href="#ico-arrow-right"/></svg></div>
+      <div class="glass glass--cobre" style="flex:1;text-align:center;padding:2rem 1.5rem;">
+        <h4 style="color:var(--ambar);font-size:1.1rem;">Nivel 2: Instrucciones</h4>
+        <p style="font-size:0.85rem;margin-top:0.8rem;">Las instrucciones completas del Skill.</p>
+        <div style="margin-top:1rem;padding:0.6rem;background:rgba(0,0,0,0.35);border-radius:8px;font-size:0.75rem;color:var(--white-60);">Paso 1: Leer datos del cliente<br>Paso 2: Aplicar plantilla<br>Paso 3: Personalizar&hellip;</div>
+        <span class="badge badge--cobre" style="margin-top:0.8rem;display:inline-block;">~500 palabras</span>
+      </div>
+      <div style="display:flex;align-items:center;color:var(--naranja);"><svg class="ico" style="width:1.5rem;height:1.5rem"><use href="#ico-arrow-right"/></svg></div>
+      <div class="glass glass--ambar" style="flex:1;text-align:center;padding:2rem 1.5rem;">
+        <h4 style="color:var(--ambar);font-size:1.1rem;">Nivel 3: Referencias</h4>
+        <p style="font-size:0.85rem;margin-top:0.8rem;">Plantillas, datos, ejemplos auxiliares.</p>
+        <div style="margin-top:1rem;padding:0.6rem;background:rgba(0,0,0,0.35);border-radius:8px;font-size:0.75rem;color:var(--white-60);">plantilla-propuesta.docx<br>precios-vigentes.xlsx<br>casos-de-exito.md</div>
+        <span class="badge badge--ambar" style="margin-top:0.8rem;display:inline-block;">Bajo demanda</span>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;padding:1rem 1.5rem;border-left:3px solid var(--naranja);background:rgba(230,126,34,0.08);border-radius:0 var(--radius-sm) var(--radius-sm) 0;text-align:center;">
+      <p style="font-size:0.95rem;color:var(--hueso);margin:0;"><strong>Resultado:</strong> Pod&eacute;is tener 100 Skills y la IA solo carga el que necesita en cada momento.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 10: MCP — Conexión con herramientas -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-warm has-shader" id="s3">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <canvas class="shader-canvas" id="shader-kinetic-grid"></canvas>
+  <div class="sc">
+    <h2>MCP &mdash; La <span class="fw-900">conexi&oacute;n</span> con vuestras herramientas</h2>
+    <p style="font-size:1.1rem;color:var(--white-80);margin-bottom:1rem;">MCP es un protocolo est&aacute;ndar. Pensad en el USB: un enchufe universal que conecta cualquier dispositivo.</p>
+    <div class="cols-2" style="gap:2.5rem;">
+      <div>
+        <h4 style="color:var(--white-60);margin-bottom:1rem;">Sin MCP (antes)</h4>
+        <div class="glass" style="padding:1.5rem;margin-bottom:0.8rem;">
+          <p style="color:var(--white-80);font-size:0.9rem;"><svg class="ico" style="color:#ff6b6b"><use href="#ico-x"/></svg> Cada herramienta necesita su propia integraci&oacute;n</p>
+        </div>
+        <div class="glass" style="padding:1.5rem;margin-bottom:0.8rem;">
+          <p style="color:var(--white-80);font-size:0.9rem;"><svg class="ico" style="color:#ff6b6b"><use href="#ico-x"/></svg> Desarrolladores para cada conexi&oacute;n</p>
+        </div>
+        <div class="glass" style="padding:1.5rem;">
+          <p style="color:var(--white-80);font-size:0.9rem;"><svg class="ico" style="color:#ff6b6b"><use href="#ico-x"/></svg> Si cambias de IA, empiezas de cero</p>
+        </div>
+      </div>
+      <div>
+        <h4 style="color:var(--ambar);margin-bottom:1rem;">Con MCP (ahora)</h4>
+        <div class="glass glass--naranja" style="padding:1.5rem;margin-bottom:0.8rem;">
+          <p style="color:var(--hueso);font-size:0.9rem;"><svg class="ico" style="color:#69db7c"><use href="#ico-check"/></svg> Un protocolo est&aacute;ndar para todo</p>
+        </div>
+        <div class="glass glass--naranja" style="padding:1.5rem;margin-bottom:0.8rem;">
+          <p style="color:var(--hueso);font-size:0.9rem;"><svg class="ico" style="color:#69db7c"><use href="#ico-check"/></svg> Conexi&oacute;n sin c&oacute;digo (Connectors)</p>
+        </div>
+        <div class="glass glass--naranja" style="padding:1.5rem;">
+          <p style="color:var(--hueso);font-size:0.9rem;"><svg class="ico" style="color:#69db7c"><use href="#ico-check"/></svg> Cambias de IA y las conexiones siguen</p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;">
+      <span class="badge badge--naranja">Google Drive</span>
+      <span class="badge badge--cobre">Outlook</span>
+      <span class="badge badge--ambar">Salesforce</span>
+      <span class="badge badge--naranja">SAP</span>
+      <span class="badge badge--cobre">Notion</span>
+      <span class="badge badge--ambar">Slack</span>
+      <span class="badge badge--naranja">HubSpot</span>
+      <span class="badge badge--cobre">Excel</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 11: HOOKS — Los límites infranqueables -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s3">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="sc">
+    <h2>Hooks &mdash; Los <span class="fw-900">l&iacute;mites infranqueables</span></h2>
+    <p style="font-size:1.1rem;color:var(--white-80);margin-bottom:2rem;">Un Hook es una regla que la IA no puede saltarse aunque quiera. Es determinista, no negociable.</p>
+    <div class="cols-3" style="gap:1.5rem;">
+      <div class="glass glass--naranja" style="padding:2rem;text-align:center;">
+        <div style="margin-bottom:1rem;color:var(--naranja);"><svg class="ico-lg" style="width:2.5rem;height:2.5rem;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-coins"/></svg></div>
+        <h4 style="color:var(--naranja);">Precios</h4>
+        <p style="font-size:0.85rem;">&laquo;Nunca env&iacute;es un presupuesto sin aprobaci&oacute;n del director.&raquo;</p>
+        <p style="font-size:0.75rem;color:var(--white-60);margin-top:0.8rem;">Si la IA genera una propuesta con precio, el Hook bloquea el env&iacute;o hasta que un humano apruebe.</p>
+      </div>
+      <div class="glass glass--cobre" style="padding:2rem;text-align:center;">
+        <div style="margin-bottom:1rem;color:var(--ambar);"><svg class="ico-lg" style="width:2.5rem;height:2.5rem;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-lock"/></svg></div>
+        <h4 style="color:var(--ambar);">Confidencialidad</h4>
+        <p style="font-size:0.85rem;">&laquo;Nunca compartas datos de clientes fuera de la empresa.&raquo;</p>
+        <p style="font-size:0.75rem;color:var(--white-60);margin-top:0.8rem;">Aunque alguien lo pida, el Hook impide que la informaci&oacute;n salga del per&iacute;metro definido.</p>
+      </div>
+      <div class="glass glass--ambar" style="padding:2rem;text-align:center;">
+        <div style="margin-bottom:1rem;color:var(--ambar);"><svg class="ico-lg" style="width:2.5rem;height:2.5rem;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-shield"/></svg></div>
+        <h4 style="color:var(--ambar);">Cumplimiento</h4>
+        <p style="font-size:0.85rem;">&laquo;Todo contrato debe pasar por legal antes de firmarse.&raquo;</p>
+        <p style="font-size:0.75rem;color:var(--white-60);margin-top:0.8rem;">El Hook a&ntilde;ade un paso obligatorio de revisi&oacute;n antes de cualquier acci&oacute;n cr&iacute;tica.</p>
+      </div>
+    </div>
+    <div style="margin-top:1.5rem;padding:1rem 1.5rem;border-left:3px solid var(--naranja);background:rgba(230,126,34,0.08);border-radius:0 var(--radius-sm) var(--radius-sm) 0;text-align:center;">
+      <p style="font-size:0.95rem;color:var(--hueso);margin:0;"><strong>Clave:</strong> Los Hooks son la respuesta a &laquo;&iquest;y si la IA hace algo que no deber&iacute;a?&raquo; &mdash; No puede. El Hook lo impide.</p>
+    </div>
+  </div>
+</section>
+
+
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 14: DE SOLUCIÓN A SISTEMA — Tu roadmap -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-cobre has-shader" id="s3">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <canvas class="shader-canvas" id="shader-clockwork-mind"></canvas>
+  <div class="sc" style="position:relative;z-index:2;">
+    <h2 style="text-shadow:0 2px 16px rgba(0,0,0,0.7);">De un Skill a <span class="fw-900">sistema</span> &mdash; Tu roadmap</h2>
+    <div class="timeline" style="margin-top:2rem;background:rgba(0,0,0,0.4);border-radius:var(--radius);padding:1.5rem;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);">
+      <div class="timeline-item active">
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <span class="badge badge--naranja">Semana 1</span>
+          <h3 style="margin:0;color:var(--naranja);">Primer Skill</h3>
+          <span class="badge" style="background:var(--naranja);color:#fff;border:none;">HOY</span>
+        </div>
+        <p>Identific&aacute;is vuestra fricci&oacute;n principal y constru&iacute;s el primer Skill.</p>
+      </div>
+      <div class="timeline-item">
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <span class="badge badge--cobre">Semana 2</span>
+          <h3 style="margin:0;">Paquete estandarizado</h3>
+        </div>
+        <p>Paquete replicable + marketplace interno: compartir, medir y componer Skills entre equipos.</p>
+      </div>
+      <div class="timeline-item">
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <span class="badge badge--cobre">Semana 3</span>
+          <h3 style="margin:0;">Tareas recurrentes</h3>
+        </div>
+        <p>Automatizamos tareas programadas: informes peri&oacute;dicos, monitorizaci&oacute;n y flujos que se ejecutan solos.</p>
+      </div>
+      <div class="timeline-item">
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <span class="badge badge--cobre">Semana 4</span>
+          <h3 style="margin:0;">Sistema completo</h3>
+        </div>
+        <p>M&uacute;ltiples Skills conectados: un ecosistema de automatizaci&oacute;n.</p>
+      </div>
+      <div class="timeline-item">
+        <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap;">
+          <span class="badge badge--cobre">Semana 5</span>
+          <h3 style="margin:0;">Desplegado en empresa</h3>
+        </div>
+        <p>Todo funcionando en producci&oacute;n: vuestro equipo ya es m&aacute;s eficiente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 15: HOY — Lo que vamos a hacer -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s12">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="particles" id="agendaParticles"></div>
+  <div class="sc">
+    <h2>Hoy &mdash; Lo que vamos a <span class="fw-900">hacer</span></h2>
+    <p style="font-size:1.15rem;color:var(--ambar);margin-bottom:2rem;font-weight:200;">En las pr&oacute;ximas <strong style="font-weight:700;">2 horas</strong></p>
+    <div class="cols-2">
+      <div class="glass glass--naranja" style="padding:1.5rem;">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+          <span class="badge badge--naranja">25 min</span>
+          <h3 style="margin:0;">Bloque 1</h3>
+        </div>
+        <p style="font-weight:600;color:var(--hueso);">Mapa de fricci&oacute;n del grupo</p>
+        <p>Categorizamos vuestras fricciones reales con datos del cuestionario.</p>
+      </div>
+      <div class="glass glass--cobre" style="padding:1.5rem;">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+          <span class="badge badge--cobre">25 min</span>
+          <h3 style="margin:0;">Bloque 2</h3>
+        </div>
+        <p style="font-weight:600;color:var(--hueso);">Cowork en acci&oacute;n</p>
+        <p>Demo en vivo: 3 documentos reales, 3 Skills en directo.</p>
+      </div>
+      <div class="glass glass--ambar" style="padding:1.5rem;">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+          <span class="badge badge--ambar">50 min</span>
+          <h3 style="margin:0;">Bloque 3</h3>
+        </div>
+        <p style="font-weight:600;color:var(--hueso);">Construir tu primer Skill</p>
+        <p>Cada participante crea algo que usar&aacute; cada semana.</p>
+      </div>
+      <div class="glass" style="padding:1.5rem;">
+        <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+          <span class="badge" style="background:rgba(249,249,249,0.1);color:var(--white-80);"><svg class="ico"><use href="#ico-book"/></svg> Deberes</span>
+          <h3 style="margin:0;">Para la semana</h3>
+        </div>
+        <p style="font-weight:600;color:var(--hueso);">Medir valor + Matriz Organizacional</p>
+        <p>Lo hac&eacute;is en vuestra empresa antes de la pr&oacute;xima sesi&oacute;n.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 16: BLOQUE 1 — Mapa de fricción -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-warm" id="s13">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="sc">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+      <span class="badge badge--naranja">Bloque 1</span>
+      <span class="text-dim" style="font-size:0.85rem;">25 minutos</span>
+    </div>
+    <h2>Acordar el Filesystem + definir <span class="fw-200" style="color:var(--hueso);">fricciones</span></h2>
+    <p style="margin-bottom:1.5rem;font-size:1.05rem;color:var(--white-80);">Dos ejercicios: primero en equipo, luego individual.</p>
+    <div class="cols-2" style="gap:2rem;">
+      <div class="glass glass--naranja" style="padding:1.5rem;">
+        <h4 style="color:var(--naranja);margin-bottom:0.8rem;"><svg class="ico"><use href="#ico-building"/></svg> En equipo (15 min)</h4>
+        <p style="font-size:0.9rem;margin-bottom:1rem;">Los 3 participantes de cada empresa acord&aacute;is la estructura de carpetas de vuestra empresa:</p>
+        <div style="background:rgba(0,0,0,0.3);border-radius:8px;padding:1rem;font-size:0.85rem;line-height:2;">
+          <div><span style="color:var(--naranja);font-weight:700;">/mi-empresa</span></div>
+          <div style="padding-left:1rem;color:var(--white-80);">/clientes</div>
+          <div style="padding-left:1rem;color:var(--white-80);">/operaciones</div>
+          <div style="padding-left:1rem;color:var(--white-80);">/finanzas</div>
+          <div style="padding-left:1rem;color:var(--white-80);">/&iquest;qu&eacute; m&aacute;s necesit&aacute;is?</div>
+        </div>
+        <p style="font-size:0.8rem;color:var(--white-60);margin-top:0.8rem;">Pregunta clave: &iquest;qu&eacute; &aacute;reas tiene vuestra empresa y qu&eacute; informaci&oacute;n vive en cada una?</p>
+      </div>
+      <div class="glass glass--cobre" style="padding:1.5rem;">
+        <h4 style="color:var(--ambar);margin-bottom:0.8rem;"><svg class="ico"><use href="#ico-user"/></svg> Individual (10 min)</h4>
+        <p style="font-size:0.9rem;margin-bottom:1rem;">Cada participante define sus fricciones con impacto econ&oacute;mico:</p>
+        <div class="glass" style="overflow-x:auto;padding:0;background:rgba(0,0,0,0.25);">
+          <table style="font-size:0.8rem;">
+            <thead>
+              <tr>
+                <th>Fricci&oacute;n</th>
+                <th style="color:#ff6b6b;">Gasto que genera</th>
+                <th style="color:#69db7c;">Ingreso que frena</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Ej: Propuestas manuales</td><td style="color:#ff8787;">3h/sem = &euro;XX</td><td style="color:#8ce99a;">2 clientes/mes sin atender</td></tr>
+              <tr><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+              <tr><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.8rem;color:var(--white-60);margin-top:0.8rem;">No solo tiempo perdido &mdash; &iquest;qu&eacute; dinero os cuesta y qu&eacute; dinero dej&aacute;is de ganar?</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 17: BLOQUE 2 — Cowork en acción -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s3">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="sc">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+      <span class="badge badge--cobre">Bloque 2</span>
+      <span class="text-dim" style="font-size:0.85rem;">25 minutos</span>
+    </div>
+    <h2>Cowork en <span class="fw-900">acci&oacute;n</span></h2>
+    <p style="margin-bottom:2rem;font-size:1.05rem;color:var(--white-80);">3 documentos reales, 3 Skills en directo</p>
+    <div class="cols-3">
+      <div class="glass glass--naranja" style="padding:2rem;text-align:center;">
+        <div style="margin-bottom:0.8rem;color:var(--naranja);"><svg class="ico-lg" style="fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-mail"/></svg></div>
+        <h3>Email comercial</h3>
+        <p>Generado en 30 segundos a partir del contexto del cliente.</p>
+        <div style="margin-top:1rem;"><span class="badge badge--naranja">30 seg</span></div>
+      </div>
+      <div class="glass glass--cobre" style="padding:2rem;text-align:center;">
+        <div style="margin-bottom:0.8rem;color:var(--naranja);"><svg class="ico-lg" style="fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-bar-chart"/></svg></div>
+        <h3>Informe semanal</h3>
+        <p>Datos procesados y formateados autom&aacute;ticamente.</p>
+        <div style="margin-top:1rem;"><span class="badge badge--cobre">Autom&aacute;tico</span></div>
+      </div>
+      <div class="glass glass--ambar" style="padding:2rem;text-align:center;">
+        <div style="margin-bottom:0.8rem;color:var(--naranja);"><svg class="ico-lg" style="fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-file"/></svg></div>
+        <h3>Propuesta cliente</h3>
+        <p>Personalizada al instante con datos del CRM.</p>
+        <div style="margin-top:1rem;"><span class="badge badge--ambar">Personalizada</span></div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:2rem;color:var(--ambar);font-weight:600;font-size:1.05rem;">Traed vuestros documentos reales &mdash; los usamos en la demo</p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 18: BLOQUE 3 — Tu primer Skill (Intro) -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-cobre" id="s12">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="particles" id="buildParticles"></div>
+  <div class="sc" style="text-align:center;">
+    <div style="margin-bottom:1rem;">
+      <span class="badge badge--ambar">Bloque 3</span>
+      <span class="text-dim" style="font-size:0.85rem;margin-left:0.5rem;">50 minutos</span>
+    </div>
+    <h1 style="font-size:3rem;margin-bottom:1rem;">Construye tu primer <strong>Skill</strong></h1>
+    <p style="font-size:1.15rem;color:var(--white-80);margin-bottom:2rem;font-weight:200;">50 minutos para crear algo que usar&eacute;is <strong style="font-weight:700;color:var(--ambar);">cada semana</strong></p>
+    <div style="display:flex;justify-content:center;gap:0.5rem;flex-wrap:wrap;align-items:center;margin-bottom:2.5rem;">
+      <span class="badge badge--naranja" style="font-size:0.85rem;padding:0.5rem 1rem;">1. Define fricci&oacute;n</span>
+      <span class="text-naranja"><svg class="ico" style="width:1.2rem;height:1.2rem"><use href="#ico-arrow-right"/></svg></span>
+      <span class="badge badge--naranja" style="font-size:0.85rem;padding:0.5rem 1rem;">2. Describe resultado</span>
+      <span class="text-naranja"><svg class="ico" style="width:1.2rem;height:1.2rem"><use href="#ico-arrow-right"/></svg></span>
+      <span class="badge badge--naranja" style="font-size:0.85rem;padding:0.5rem 1rem;">3. Escribe instrucciones</span>
+      <span class="text-naranja"><svg class="ico" style="width:1.2rem;height:1.2rem"><use href="#ico-arrow-right"/></svg></span>
+      <span class="badge badge--naranja" style="font-size:0.85rem;padding:0.5rem 1rem;">4. A&ntilde;ade reglas</span>
+      <span class="text-naranja"><svg class="ico" style="width:1.2rem;height:1.2rem"><use href="#ico-arrow-right"/></svg></span>
+      <span class="badge badge--naranja" style="font-size:0.85rem;padding:0.5rem 1rem;">5. Prueba</span>
+    </div>
+    <!-- Herramientas clave -->
+    <div class="cols-3" style="max-width:900px;margin:0 auto;text-align:center;">
+      <div class="glass" style="padding:1.2rem;">
+        <p style="font-family:monospace;color:var(--naranja);font-weight:700;font-size:0.95rem;margin-bottom:0.4rem;">/skill-creator</p>
+        <p style="font-size:0.8rem;color:var(--white-60);">Slash command que os guiar&aacute; paso a paso para crear el SKILL.md</p>
+      </div>
+      <div class="glass" style="padding:1.2rem;">
+        <p style="font-family:monospace;color:var(--naranja);font-weight:700;font-size:0.95rem;margin-bottom:0.4rem;">Plan Mode</p>
+        <p style="font-size:0.8rem;color:var(--white-60);">Claude primero dise&ntilde;a, vosotros aprob&aacute;is, luego ejecuta. Sin sorpresas</p>
+      </div>
+      <div class="glass" style="padding:1.2rem;">
+        <p style="font-family:monospace;color:var(--naranja);font-weight:700;font-size:0.95rem;margin-bottom:0.4rem;">AskUserQuestion</p>
+        <p style="font-size:0.8rem;color:var(--white-60);">Claude os pregunta cuando necesita decisiones. Vosotros mand&aacute;is</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 19: PASO 1 — Define tu fricción -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s13">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="sc">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+      <span class="badge badge--naranja">Paso 1 de 4</span>
+    </div>
+    <h2>Define tu <span class="fw-200" style="color:var(--hueso);">fricci&oacute;n</span></h2>
+    <div class="glass glass--naranja" style="padding:2rem;margin-bottom:2rem;">
+      <h3 style="color:var(--naranja);margin-bottom:1.5rem;">Preguntas clave</h3>
+      <div style="display:flex;flex-direction:column;gap:1.2rem;">
+        <div style="display:flex;align-items:flex-start;gap:1rem;">
+          <span style="color:var(--naranja);font-size:1.3rem;flex-shrink:0;"><svg class="ico"><use href="#ico-chevron-right"/></svg></span>
+          <p style="color:var(--hueso);font-size:1.05rem;">&iquest;Qu&eacute; tarea os roba m&aacute;s tiempo?</p>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:1rem;">
+          <span style="color:var(--naranja);font-size:1.3rem;flex-shrink:0;"><svg class="ico"><use href="#ico-chevron-right"/></svg></span>
+          <p style="color:var(--hueso);font-size:1.05rem;">&iquest;Con qu&eacute; frecuencia la hac&eacute;is?</p>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:1rem;">
+          <span style="color:var(--naranja);font-size:1.3rem;flex-shrink:0;"><svg class="ico"><use href="#ico-chevron-right"/></svg></span>
+          <p style="color:var(--hueso);font-size:1.05rem;">&iquest;Cu&aacute;nto tiempo os lleva cada vez?</p>
+        </div>
+      </div>
+    </div>
+    <div class="glass" style="padding:1.5rem;border-left:3px solid var(--ambar);">
+      <p class="text-dim" style="font-size:0.8rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:0.5rem;">Ejemplo</p>
+      <p style="color:var(--hueso);">&laquo;Redactar propuestas comerciales &mdash; <span class="text-naranja fw-700">3 veces/semana</span> &mdash; <span class="text-naranja fw-700">45 min cada una</span>&raquo;</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 20: PASO 2 — Define el resultado ideal -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-warm has-shader" id="s3">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <canvas class="shader-canvas" id="shader-flow-field"></canvas>
+  <div class="sc">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+      <span class="badge badge--naranja">Paso 2 de 4</span>
+    </div>
+    <h2>Define el resultado <span class="fw-200" style="color:var(--hueso);">ideal</span></h2>
+    <p style="font-size:1.1rem;color:var(--white-80);margin-bottom:2rem;">Si un empleado perfecto hiciera esta tarea, &iquest;c&oacute;mo ser&iacute;a el resultado?</p>
+    <div class="glass" style="padding:2rem;">
+      <h3 style="color:var(--naranja);margin-bottom:1.5rem;">Checklist del resultado</h3>
+      <div class="cols-2">
+        <div>
+          <div style="padding:0.6rem 0;display:flex;align-items:center;gap:0.8rem;">
+            <span style="width:22px;height:22px;border:2px solid var(--naranja);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--naranja);font-size:0.8rem;"><svg class="ico"><use href="#ico-check"/></svg></span>
+            <span style="color:var(--hueso);">Formato espec&iacute;fico (PDF, email, tabla...)</span>
+          </div>
+          <div style="padding:0.6rem 0;display:flex;align-items:center;gap:0.8rem;">
+            <span style="width:22px;height:22px;border:2px solid var(--naranja);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--naranja);font-size:0.8rem;"><svg class="ico"><use href="#ico-check"/></svg></span>
+            <span style="color:var(--hueso);">Tono adecuado (formal, cercano...)</span>
+          </div>
+          <div style="padding:0.6rem 0;display:flex;align-items:center;gap:0.8rem;">
+            <span style="width:22px;height:22px;border:2px solid var(--naranja);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--naranja);font-size:0.8rem;"><svg class="ico"><use href="#ico-check"/></svg></span>
+            <span style="color:var(--hueso);">Longitud apropiada</span>
+          </div>
+        </div>
+        <div>
+          <div style="padding:0.6rem 0;display:flex;align-items:center;gap:0.8rem;">
+            <span style="width:22px;height:22px;border:2px solid var(--naranja);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--naranja);font-size:0.8rem;"><svg class="ico"><use href="#ico-check"/></svg></span>
+            <span style="color:var(--hueso);">Datos que debe incluir</span>
+          </div>
+          <div style="padding:0.6rem 0;display:flex;align-items:center;gap:0.8rem;">
+            <span style="width:22px;height:22px;border:2px solid var(--naranja);border-radius:4px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--naranja);font-size:0.8rem;"><svg class="ico"><use href="#ico-check"/></svg></span>
+            <span style="color:var(--hueso);">Lo que NUNCA debe hacer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 21: PASO 3 — Escribe las instrucciones -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s12">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="sc">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+      <span class="badge badge--naranja">Paso 3 de 4</span>
+    </div>
+    <h2>Escribe las <span class="fw-200" style="color:var(--hueso);">instrucciones</span></h2>
+    <p style="font-size:1rem;color:var(--white-80);margin-bottom:1.5rem;">La diferencia entre pedir algo y delegar como un directivo</p>
+
+    <!-- Comparaci&oacute;n comprimida -->
+    <div class="cols-2" style="margin-bottom:1.5rem;">
+      <div class="glass" style="padding:1.2rem 1.5rem;border-left:3px solid rgba(255,100,100,0.5);">
+        <h4 style="color:rgba(255,130,130,0.9);font-size:0.9rem;margin-bottom:0.6rem;"><svg class="ico"><use href="#ico-x"/></svg> Prompt gen&eacute;rico</h4>
+        <div style="background:rgba(255,100,100,0.06);border-radius:var(--radius-sm);padding:0.8rem;margin-bottom:0.5rem;">
+          <p style="color:var(--white-60);font-style:italic;font-size:0.88rem;">&laquo;Hazme una propuesta comercial&raquo;</p>
+        </div>
+        <p style="color:rgba(255,130,130,0.7);font-size:0.8rem;">Resultado gen&eacute;rico, sin contexto, hay que rehacerlo</p>
+      </div>
+      <div class="glass glass--naranja" style="padding:1.2rem 1.5rem;border-left:3px solid var(--naranja);">
+        <h4 style="color:var(--naranja);font-size:0.9rem;margin-bottom:0.6rem;"><svg class="ico"><use href="#ico-check"/></svg> Skill profesional</h4>
+        <div style="background:rgba(230,126,34,0.1);border-radius:var(--radius-sm);padding:0.8rem;margin-bottom:0.5rem;">
+          <p style="color:var(--hueso);font-style:italic;font-size:0.88rem;">&laquo;Eres mi director comercial. Antes de redactar, pregunta qu&eacute; datos te faltan. Genera una propuesta con presupuesto, plazos y garant&iacute;as...&raquo;</p>
+        </div>
+        <p style="color:var(--ambar);font-size:0.8rem;">Resultado excelente, listo para enviar al cliente</p>
+      </div>
+    </div>
+
+    <!-- T&iacute;tulo puente -->
+    <p style="text-align:center;font-size:0.95rem;color:var(--naranja);font-weight:600;margin-bottom:1rem;">&iquest;Por qu&eacute; funciona? Un buen Skill tiene <span style="color:var(--ambar);">4 superpoderes</span></p>
+
+    <!-- 4 superpoderes -->
+    <div class="cols-4">
+      <div class="glass" style="padding:1.2rem;text-align:center;">
+        <div style="margin-bottom:0.6rem;color:var(--naranja);"><svg class="ico-lg" style="width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-sliders"/></svg></div>
+        <h4 style="font-size:0.85rem;color:var(--naranja);margin-bottom:0.3rem;">Planifica antes de actuar</h4>
+        <p style="font-size:0.75rem;color:var(--white-60);line-height:1.4;">Como un buen empleado: primero entiende el encargo, luego ejecuta.</p>
+      </div>
+      <div class="glass" style="padding:1.2rem;text-align:center;">
+        <div style="margin-bottom:0.6rem;color:var(--ambar);"><svg class="ico-lg" style="width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-handshake"/></svg></div>
+        <h4 style="font-size:0.85rem;color:var(--ambar);margin-bottom:0.3rem;">Pregunta si le falta informaci&oacute;n</h4>
+        <p style="font-size:0.75rem;color:var(--white-60);line-height:1.4;">Como un consultor s&eacute;nior: aclara antes de asumir.</p>
+      </div>
+      <div class="glass" style="padding:1.2rem;text-align:center;">
+        <div style="margin-bottom:0.6rem;color:var(--naranja);"><svg class="ico-lg" style="width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-refresh"/></svg></div>
+        <h4 style="font-size:0.85rem;color:var(--naranja);margin-bottom:0.3rem;">Se guarda como receta</h4>
+        <p style="font-size:0.75rem;color:var(--white-60);line-height:1.4;">Lo creas una vez y lo usas siempre. Como un proceso de empresa.</p>
+      </div>
+      <div class="glass" style="padding:1.2rem;text-align:center;">
+        <div style="margin-bottom:0.6rem;color:var(--ambar);"><svg class="ico-lg" style="width:2rem;height:2rem;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-search"/></svg></div>
+        <h4 style="font-size:0.85rem;color:var(--ambar);margin-bottom:0.3rem;">Investiga y analiza por ti</h4>
+        <p style="font-size:0.75rem;color:var(--white-60);line-height:1.4;">Busca datos, lee documentos y piensa en profundidad antes de responder.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 22: PASO 4 — Prueba y ajusta -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-warm" id="s13">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="sc">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+      <span class="badge badge--naranja">Paso 4 de 4</span>
+    </div>
+    <h2>Prueba y <span class="fw-200" style="color:var(--hueso);">ajusta</span></h2>
+    <p style="font-size:1.1rem;color:var(--white-80);margin-bottom:2.5rem;">Tu Skill mejora con cada uso</p>
+    <div class="cycle" style="margin-bottom:3rem;">
+      <div class="cycle-step glass glass--naranja"><svg class="ico"><use href="#ico-play"/></svg> Prueba</div>
+      <div class="cycle-arrow"><svg class="ico" style="width:1.2rem;height:1.2rem"><use href="#ico-arrow-right"/></svg></div>
+      <div class="cycle-step glass glass--cobre"><svg class="ico"><use href="#ico-search"/></svg> Eval&uacute;a</div>
+      <div class="cycle-arrow"><svg class="ico" style="width:1.2rem;height:1.2rem"><use href="#ico-arrow-right"/></svg></div>
+      <div class="cycle-step glass glass--ambar"><svg class="ico"><use href="#ico-sliders"/></svg> Ajusta</div>
+      <div class="cycle-arrow"><svg class="ico" style="width:1.2rem;height:1.2rem"><use href="#ico-arrow-right"/></svg></div>
+      <div class="cycle-step glass glass--naranja"><svg class="ico"><use href="#ico-refresh"/></svg> Repite</div>
+    </div>
+    <div class="glass" style="text-align:center;padding:2rem;max-width:600px;margin:0 auto;">
+      <p style="font-size:1.2rem;color:var(--hueso);font-weight:200;">Objetivo: que genere un <span class="text-naranja fw-900" style="font-size:1.5rem;">8/10</span> sin intervenci&oacute;n</p>
+      <p style="color:var(--white-60);margin-top:0.5rem;">Normalmente se consigue en 3-5 iteraciones</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 23: BLOQUE 4 — Medir el valor -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-dark" id="s3">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <div class="sc">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+      <span class="badge" style="background:rgba(249,249,249,0.1);color:var(--white-80);"><svg class="ico"><use href="#ico-book"/></svg> Deberes</span>
+      <span class="text-dim" style="font-size:0.85rem;">Para hacer en vuestra empresa</span>
+    </div>
+    <h2>Medir el <span class="fw-900">valor</span></h2>
+    <p style="font-size:1.1rem;color:var(--ambar);font-weight:200;margin-bottom:2rem;">Si no lo med&iacute;s, <strong style="font-weight:700;">no existe</strong> &mdash; rellenad esta tabla antes de la pr&oacute;xima sesi&oacute;n</p>
+    <div class="glass" style="overflow-x:auto;padding:1.5rem;">
+      <table>
+        <thead>
+          <tr>
+            <th>Tarea</th>
+            <th>Tiempo antes</th>
+            <th>Tiempo con IA</th>
+            <th>Ahorro/uso</th>
+            <th>Usos/sem</th>
+            <th>Valor semanal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color:var(--hueso);">Propuestas comerciales</td>
+            <td>45 min</td>
+            <td style="color:var(--naranja);font-weight:700;">5 min</td>
+            <td>40 min</td>
+            <td>3x</td>
+            <td style="color:var(--ambar);font-weight:900;font-size:1.1rem;">2h 00min</td>
+          </tr>
+          <tr>
+            <td style="color:var(--hueso);">Tu tarea</td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+            <td>&mdash;</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="text-align:center;margin-top:2rem;color:var(--white-80);font-style:italic;">Rellenamos juntos vuestra Hoja de Valor</p>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 24: MATRIZ ORGANIZACIONAL (deberes) -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-warm has-shader" id="s12">
+  <div class="logo-tl"><svg><use href="#isotipo"/></svg></div>
+  <canvas class="shader-canvas" id="shader-generative-tree"></canvas>
+  <div class="sc">
+    <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.5rem;">
+      <span class="badge" style="background:rgba(249,249,249,0.1);color:var(--white-80);"><svg class="ico"><use href="#ico-book"/></svg> Deberes</span>
+    </div>
+    <h2>Matriz <span class="fw-200" style="color:var(--hueso);">Organizacional</span></h2>
+    <p style="font-size:1.1rem;color:var(--white-80);margin-bottom:2rem;">Rellenad esto en equipo antes de la pr&oacute;xima sesi&oacute;n</p>
+    <div class="cols-3">
+      <div class="glass glass--naranja" style="padding:2rem;text-align:center;">
+        <div style="margin-bottom:0.8rem;color:var(--naranja);"><svg class="ico-lg" style="fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-users"/></svg></div>
+        <h3 style="color:var(--naranja);">1. Funciones y propietarios</h3>
+        <p>Qui&eacute;n es responsable de cada &aacute;rea en vuestra empresa.</p>
+      </div>
+      <div class="glass glass--cobre" style="padding:2rem;text-align:center;">
+        <div style="margin-bottom:0.8rem;color:var(--ambar);"><svg class="ico-lg" style="fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-lightbulb"/></svg></div>
+        <h3 style="color:var(--ambar);">2. Skills por funci&oacute;n</h3>
+        <p>Qu&eacute; Skills aplican a cada &aacute;rea de responsabilidad.</p>
+      </div>
+      <div class="glass glass--ambar" style="padding:2rem;text-align:center;">
+        <div style="margin-bottom:0.8rem;color:var(--ambar);"><svg class="ico-lg" style="fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;"><use href="#ico-git-merge"/></svg></div>
+        <h3 style="color:var(--ambar);">3. Flujos entre funciones</h3>
+        <p>C&oacute;mo se conectan las &aacute;reas y d&oacute;nde hay cuellos de botella.</p>
+      </div>
+    </div>
+    <div class="glass" style="text-align:center;margin-top:2rem;padding:1.5rem;">
+      <p style="color:var(--hueso);font-weight:600;">Los 3 participantes de cada empresa rellen&aacute;is esto en vuestra oficina</p>
+      <p style="color:var(--white-60);margin-top:0.5rem;font-size:0.9rem;">Lo revisaremos juntos en la Semana 2</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════ -->
+<!-- SLIDE 25: CIERRE — Tarea semanal -->
+<!-- ═══════════════════════════════════════════════════ -->
+<section class="slide bg-gradient has-shader" id="s13">
+  <canvas class="shader-canvas" id="shader-pendulum-wave"></canvas>
+  <div class="sc" style="text-align:center;">
+    <h2 style="color:#ffffff;margin-bottom:0.5rem;text-shadow:0 0 40px rgba(255,255,255,0.15);">Antes de la pr&oacute;xima sesi&oacute;n</h2>
+    <p style="color:rgba(255,255,255,0.6);margin-bottom:2.5rem;font-weight:200;">Vuestra tarea semanal</p>
+    <div style="max-width:700px;margin:0 auto;text-align:left;">
+      <div class="glass" style="padding:1.5rem;margin-bottom:1rem;background:rgba(255,255,255,0.08);">
+        <div style="display:flex;align-items:flex-start;gap:1rem;">
+          <span style="font-size:1.5rem;flex-shrink:0;color:var(--ambar);font-weight:900;">1</span>
+          <div>
+            <p style="color:#fff;font-weight:600;font-size:1.05rem;">Usa tu Skill al menos 5 veces esta semana</p>
+            <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;">Cuantas m&aacute;s veces la uses, m&aacute;s la ajustar&aacute;s</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass" style="padding:1.5rem;margin-bottom:1rem;background:rgba(255,255,255,0.08);">
+        <div style="display:flex;align-items:flex-start;gap:1rem;">
+          <span style="font-size:1.5rem;flex-shrink:0;color:var(--ambar);font-weight:900;">2</span>
+          <div>
+            <p style="color:#fff;font-weight:600;font-size:1.05rem;">Mide el ahorro real en la Hoja de Valor</p>
+            <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;">Tiempo antes vs. tiempo con IA &mdash; en cada uso</p>
+          </div>
+        </div>
+      </div>
+      <div class="glass" style="padding:1.5rem;margin-bottom:2rem;background:rgba(255,255,255,0.08);">
+        <div style="display:flex;align-items:flex-start;gap:1rem;">
+          <span style="font-size:1.5rem;flex-shrink:0;color:var(--ambar);font-weight:900;">3</span>
+          <div>
+            <p style="color:#fff;font-weight:600;font-size:1.05rem;">Equipo: validar la Matriz Organizacional con vuestra empresa</p>
+            <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;">Los 3 participantes revis&aacute;is juntos el mapa</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:1rem;">
+      <p style="color:#ffffff;font-weight:600;font-size:1.1rem;">V&iacute;ctor Peris</p>
+      <p style="color:rgba(255,255,255,0.6);font-size:0.95rem;">+34 647 827 755</p>
+    </div>
+    <div style="margin-top:2rem;">
+      <svg style="width:220px;height:auto;color:#fff;filter:drop-shadow(0 4px 24px rgba(0,0,0,0.5));"><use href="#logo-entendia"/></svg>
+      <p style="color:rgba(255,255,255,0.5);font-size:0.85rem;margin-top:0.8rem;font-style:italic;font-weight:200;">Smart decisions start with <span style="font-weight:600;">entendia</span></p>
+    </div>
+  </div>
+</section>
+
+
+<script>
+(function() {
+  var slides = document.querySelectorAll('.slide');
+  var navDots = document.getElementById('navDots');
+  var slideCounter = document.getElementById('slideCounter');
+  var progressBar = document.getElementById('progressBar');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+  var total = slides.length;
+
+  // Create nav dots
+  slides.forEach(function(s, i) {
+    var d = document.createElement('button');
+    d.className = 'nav-dot';
+    d.setAttribute('aria-label', 'Diapositiva ' + (i + 1));
+    d.addEventListener('click', function() { s.scrollIntoView({ behavior: 'smooth' }); });
+    navDots.appendChild(d);
+  });
+
+  var dots = document.querySelectorAll('.nav-dot');
+  var currentIdx = 0;
+
+  // ── Intersection Observer: active slide + cinematic animations ──
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        var idx = Array.from(slides).indexOf(e.target);
+        currentIdx = idx;
+        dots.forEach(function(d, i) { d.classList.toggle('active', i === idx); });
+        slideCounter.textContent = (idx + 1) + ' / ' + total;
+        progressBar.style.width = ((idx + 1) / total * 100) + '%';
+
+        // Trigger cinematic entrance
+        e.target.classList.add('visible');
+
+        // Stagger children animations
+        var children = e.target.querySelectorAll('.glass, .flow-box, .cycle-step, .timeline-item');
+        children.forEach(function(c, ci) {
+          c.style.animationDelay = (0.2 + ci * 0.1) + 's';
+        });
+        var badges = e.target.querySelectorAll('.badge');
+        badges.forEach(function(b, bi) {
+          b.style.animationDelay = (0.4 + bi * 0.08) + 's';
+        });
+
+        // Counter animation for metric values
+        var metrics = e.target.querySelectorAll('[data-count]');
+        metrics.forEach(function(m) {
+          var target = parseInt(m.getAttribute('data-count'));
+          var duration = 1500;
+          var start = 0;
+          var startTime = null;
+          function animate(timestamp) {
+            if (!startTime) startTime = timestamp;
+            var progress = Math.min((timestamp - startTime) / duration, 1);
+            var eased = 1 - Math.pow(1 - progress, 3);
+            m.textContent = Math.floor(eased * target);
+            if (progress < 1) requestAnimationFrame(animate);
+          }
+          requestAnimationFrame(animate);
+        });
+      }
+    });
+  }, { threshold: 0.5 });
+
+  slides.forEach(function(s) { obs.observe(s); });
+
+  // ── Particles generator ──
+  function createParticles(containerId, count) {
+    var container = document.getElementById(containerId);
+    if (!container) return;
+    var colors = ['rgba(230,126,34,', 'rgba(255,179,71,', 'rgba(249,249,249,'];
+    for (var i = 0; i < count; i++) {
+      var p = document.createElement('div');
+      p.className = 'particle';
+      var size = 2 + Math.random() * 4;
+      var color = colors[Math.floor(Math.random() * colors.length)];
+      var opacity = 0.15 + Math.random() * 0.35;
+      p.style.width = size + 'px';
+      p.style.height = size + 'px';
+      p.style.left = Math.random() * 100 + '%';
+      p.style.background = color + opacity + ')';
+      p.style.boxShadow = '0 0 ' + (size * 2) + 'px ' + color + (opacity * 0.5) + ')';
+      p.style.animationDuration = (8 + Math.random() * 12) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      container.appendChild(p);
+    }
+  }
+
+  createParticles('agendaParticles', 12);
+  createParticles('buildParticles', 15);
+
+  // ── Keyboard navigation ──
+  document.addEventListener('keydown', function(e) {
+    if (['ArrowDown', 'ArrowRight', ' '].indexOf(e.key) !== -1) {
+      e.preventDefault();
+      if (currentIdx < total - 1) slides[currentIdx + 1].scrollIntoView({ behavior: 'smooth' });
+    } else if (['ArrowUp', 'ArrowLeft'].indexOf(e.key) !== -1) {
+      e.preventDefault();
+      if (currentIdx > 0) slides[currentIdx - 1].scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+
+  // ── Button navigation ──
+  btnPrev.addEventListener('click', function() {
+    if (currentIdx > 0) slides[currentIdx - 1].scrollIntoView({ behavior: 'smooth' });
+  });
+  btnNext.addEventListener('click', function() {
+    if (currentIdx < total - 1) slides[currentIdx + 1].scrollIntoView({ behavior: 'smooth' });
+  });
+
+  // ── Trigger first slide ──
+  slides[0].classList.add('visible');
+})();
+
+// ══════════════════════════════════════════════════════
+// ── Radiant Shader Engine ──
+// ══════════════════════════════════════════════════════
+(function() {
+  var shaderSlides = document.querySelectorAll('.has-shader');
+  var activeShaders = {};
+
+  var shaderObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      var canvas = entry.target.querySelector('.shader-canvas');
+      if (!canvas) return;
+      var id = canvas.id;
+      if (entry.isIntersecting) {
+        if (activeShaders[id] && activeShaders[id].start) activeShaders[id].start();
+      } else {
+        if (activeShaders[id] && activeShaders[id].stop) activeShaders[id].stop();
+      }
+    });
+  }, { threshold: 0.1 });
+
+  shaderSlides.forEach(function(slide) { shaderObserver.observe(slide); });
+
+  // ── Helper: create WebGL fullscreen-quad program ──
+  function initWebGL(canvas, fragSrc) {
+    var gl = canvas.getContext('webgl', { alpha: true, antialias: false, preserveDrawingBuffer: false });
+    if (!gl) return null;
+    var vertSrc = 'attribute vec2 a_pos; void main() { gl_Position = vec4(a_pos, 0.0, 1.0); }';
+    function compile(type, src) {
+      var s = gl.createShader(type);
+      gl.shaderSource(s, src);
+      gl.compileShader(s);
+      return s;
+    }
+    var prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl.VERTEX_SHADER, vertSrc));
+    gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fragSrc));
+    gl.linkProgram(prog);
+    gl.useProgram(prog);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,3,-1,-1,3]), gl.STATIC_DRAW);
+    var aPos = gl.getAttribLocation(prog, 'a_pos');
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+    return { gl: gl, prog: prog };
+  }
+
+  function getParentSize(canvas) {
+    var p = canvas.parentElement;
+    return { w: p ? p.clientWidth : 960, h: p ? p.clientHeight : 540 };
+  }
+
+  // ═══════════════════════════════════════
+  // 1. ECLIPSE GLOW (WebGL)
+  // ═══════════════════════════════════════
+  (function() {
+    var canvas = document.getElementById('shader-eclipse-glow');
+    if (!canvas) return;
+    var fragSrc = [
+      'precision highp float;',
+      'uniform float u_time;',
+      'uniform vec2 u_res;',
+      '#define PI 3.14159265359',
+      'float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*0.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}',
+      'float vnoise(vec2 p){vec2 i=floor(p);vec2 f=fract(p);f=f*f*f*(f*(f*6.0-15.0)+10.0);return mix(mix(hash(i),hash(i+vec2(1.0,0.0)),f.x),mix(hash(i+vec2(0.0,1.0)),hash(i+vec2(1.0,1.0)),f.x),f.y);}',
+      'float fbm3(vec2 p){float v=0.0,a=0.5;mat2 rot=mat2(0.8,0.6,-0.6,0.8);for(int i=0;i<3;i++){v+=a*vnoise(p);p=rot*p*2.1+vec2(1.7,9.2);a*=0.5;}return v;}',
+      'float fbm4(vec2 p){float v=0.0,a=0.5;mat2 rot=mat2(0.866,0.5,-0.5,0.866);for(int i=0;i<4;i++){v+=a*vnoise(p);p=rot*p*2.05+vec2(3.1,7.4);a*=0.48;}return v;}',
+      'void main(){',
+      '  vec2 eclipseCenter=vec2(u_res.x*0.7,u_res.y*0.45);',
+      '  vec2 uv=(gl_FragCoord.xy-eclipseCenter)/min(u_res.x,u_res.y);',
+      '  float t=u_time;',
+      '  float r=length(uv);float a=atan(uv.y,uv.x);',
+      '  vec3 col=vec3(0.005,0.003,0.008);',
+      '  vec2 starGrid=floor(gl_FragCoord.xy/3.0);float starHash=hash(starGrid*0.73+vec2(13.7,29.3));',
+      '  float starBright=step(0.997,starHash)*( sin(t*1.5+starHash*100.0)*0.4+0.6)*hash(starGrid*1.31+vec2(7.1,3.9))*smoothstep(0.15,0.45,r);',
+      '  col+=vec3(0.7,0.75,0.9)*starBright*0.6;',
+      '  float discRadius=0.15;float chromoRadius=discRadius+0.008;',
+      '  float rotAngle=a+t*0.05;',
+      '  float ray1=fbm3(vec2(rotAngle*3.0,r*4.0-t*0.08));',
+      '  float ray2=fbm3(vec2(rotAngle*7.0+5.0,r*6.0-t*0.12));',
+      '  float ray3=fbm4(vec2(rotAngle*13.0+10.0,r*8.0-t*0.18));',
+      '  float rays=ray1*0.5+ray2*0.3+ray3*0.2;',
+      '  float coronaOuter=discRadius+0.35;',
+      '  float radialFalloff=smoothstep(coronaOuter,discRadius+0.02,r)*smoothstep(discRadius-0.01,discRadius+0.03,r);',
+      '  float rayReach=discRadius+0.6;',
+      '  float rayFalloff=smoothstep(rayReach,discRadius+0.03,r)*smoothstep(discRadius-0.01,discRadius+0.03,r);',
+      '  float colorMix=smoothstep(discRadius,coronaOuter,r);',
+      '  vec3 innerColor=vec3(1.0,0.75,0.30);vec3 outerColor=vec3(0.8,0.35,0.08);',
+      '  vec3 coronaColor=mix(innerColor,outerColor,colorMix);',
+      '  col+=coronaColor*radialFalloff*(0.4+rays*0.6)*1.2;',
+      '  col+=mix(coronaColor,outerColor,0.5)*rayFalloff*pow(rays,1.5)*0.8;',
+      '  float chromoDist=abs(r-chromoRadius);float chromo=exp(-chromoDist*chromoDist/0.00008)*(0.7+fbm3(vec2(rotAngle*10.0,t*0.2))*0.5);',
+      '  col+=vec3(1.0,0.85,0.5)*chromo*2.5;',
+      '  float innerEdge=exp(-pow((r-discRadius)*80.0,2.0))*smoothstep(discRadius-0.02,discRadius+0.005,r);',
+      '  col+=vec3(1.0,0.95,0.8)*innerEdge*3.0;',
+      '  float bloomDist=max(r-discRadius,0.0);col+=vec3(0.4,0.25,0.1)*exp(-bloomDist*2.5)*smoothstep(discRadius-0.05,discRadius+0.01,r)*0.25;',
+      '  col+=vec3(0.3,0.18,0.06)*exp(-r*1.2)*0.15;',
+      '  float disc=smoothstep(discRadius+0.003,discRadius-0.003,r);col*=1.0-disc;',
+      '  col+=vec3(vnoise(uv*40.0)*0.004,vnoise(uv*40.0)*0.003,vnoise(uv*40.0)*0.002)*disc;',
+      '  float grain=(hash(gl_FragCoord.xy+fract(t*43.0)*1000.0)-0.5)*0.015;col+=grain;',
+      '  col=max(col,vec3(0.0));col=col/(1.0+col*0.3);',
+      '  gl_FragColor=vec4(col,1.0);',
+      '}'
+    ].join('\n');
+    var setup = initWebGL(canvas, fragSrc);
+    if (!setup) return;
+    var gl = setup.gl;
+    var uTime = gl.getUniformLocation(setup.prog, 'u_time');
+    var uRes = gl.getUniformLocation(setup.prog, 'u_res');
+    var running = false;
+    var needsResize = true;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      needsResize = false;
+      var sz = getParentSize(canvas);
+      var w = Math.round(sz.w * dpr);
+      var h = Math.round(sz.h * dpr);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w; canvas.height = h;
+        gl.viewport(0, 0, w, h);
+        gl.uniform2f(uRes, w, h);
+      }
+    }
+    var ro = new ResizeObserver(function() { needsResize = true; });
+    ro.observe(canvas.parentElement);
+    function render(now) {
+      if (!running) return;
+      if (needsResize) resize();
+      gl.uniform1f(uTime, now * 0.001);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      requestAnimationFrame(render);
+    }
+    activeShaders['shader-eclipse-glow'] = {
+      start: function() { if (!running) { running = true; needsResize = true; requestAnimationFrame(render); } },
+      stop: function() { running = false; }
+    };
+  })();
+
+  // ═══════════════════════════════════════
+  // 2. FLUID AMBER (WebGL)
+  // ═══════════════════════════════════════
+  (function() {
+    var canvas = document.getElementById('shader-fluid-amber');
+    if (!canvas) return;
+    var fragSrc = [
+      'precision mediump float;',
+      'uniform float u_time;',
+      'uniform vec2 u_res;',
+      'vec3 mod289(vec3 x){return x-floor(x*(1.0/289.0))*289.0;}',
+      'vec2 mod289v2(vec2 x){return x-floor(x*(1.0/289.0))*289.0;}',
+      'vec3 permute(vec3 x){return mod289(((x*34.0)+1.0)*x);}',
+      'float snoise(vec2 v){',
+      '  const vec4 C=vec4(0.211324865405187,0.366025403784439,-0.577350269189626,0.024390243902439);',
+      '  vec2 i=floor(v+dot(v,C.yy));vec2 x0=v-i+dot(i,C.xx);',
+      '  vec2 i1;i1=(x0.x>x0.y)?vec2(1.0,0.0):vec2(0.0,1.0);',
+      '  vec4 x12=x0.xyxy+C.xxzz;x12.xy-=i1;i=mod289v2(i);',
+      '  vec3 p=permute(permute(i.y+vec3(0.0,i1.y,1.0))+i.x+vec3(0.0,i1.x,1.0));',
+      '  vec3 m=max(0.5-vec3(dot(x0,x0),dot(x12.xy,x12.xy),dot(x12.zw,x12.zw)),0.0);m=m*m;m=m*m;',
+      '  vec3 x=2.0*fract(p*C.www)-1.0;vec3 h=abs(x)-0.5;vec3 ox=floor(x+0.5);vec3 a0=x-ox;',
+      '  m*=1.79284291400159-0.85373472095314*(a0*a0+h*h);',
+      '  vec3 g;g.x=a0.x*x0.x+h.x*x0.y;g.yz=a0.yz*x12.xz+h.yz*x12.yw;',
+      '  return 130.0*dot(m,g);}',
+      'float fbm(vec2 p,float t){float val=0.0;float amp=0.5;float freq=1.0;',
+      '  for(int i=0;i<5;i++){val+=amp*snoise(p*freq+t*0.3);freq*=2.1;amp*=0.48;p+=vec2(1.7,9.2);}return val;}',
+      'void main(){',
+      '  vec2 p=(gl_FragCoord.xy-u_res*0.5)/min(u_res.x,u_res.y);',
+      '  float t=u_time*0.15;',
+      '  vec2 q=vec2(fbm(p+vec2(0.0,0.0),t),fbm(p+vec2(5.2,1.3),t));',
+      '  vec2 r=vec2(fbm(p+4.0*q+vec2(1.7,9.2),t*1.2),fbm(p+4.0*q+vec2(8.3,2.8),t*1.2));',
+      '  float f=fbm(p+3.5*r,t*0.8);',
+      '  vec3 col=mix(vec3(0.075,0.065,0.055),vec3(0.20,0.14,0.07),clamp(f*f*2.0,0.0,1.0));',
+      '  col=mix(col,vec3(0.78,0.58,0.24),clamp(length(q)*0.5,0.0,1.0));',
+      '  col=mix(col,vec3(0.95,0.75,0.35),clamp(length(r.x)*0.6,0.0,1.0));',
+      '  float highlight=smoothstep(0.5,1.2,f*f*3.0+length(r)*0.5);',
+      '  col+=vec3(0.18,0.12,0.04)*highlight;col=pow(col,vec3(1.1));',
+      '  gl_FragColor=vec4(col,1.0);}'
+    ].join('\n');
+    var setup = initWebGL(canvas, fragSrc);
+    if (!setup) return;
+    var gl = setup.gl;
+    var uTime = gl.getUniformLocation(setup.prog, 'u_time');
+    var uRes = gl.getUniformLocation(setup.prog, 'u_res');
+    var running = false;
+    var needsResize = true;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    function resize() {
+      needsResize = false;
+      var sz = getParentSize(canvas);
+      var w = Math.round(sz.w * dpr); var h = Math.round(sz.h * dpr);
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w; canvas.height = h;
+        gl.viewport(0, 0, w, h); gl.uniform2f(uRes, w, h);
+      }
+    }
+    var ro = new ResizeObserver(function() { needsResize = true; });
+    ro.observe(canvas.parentElement);
+    function render(now) {
+      if (!running) return;
+      if (needsResize) resize();
+      gl.uniform1f(uTime, now * 0.001);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      requestAnimationFrame(render);
+    }
+    activeShaders['shader-fluid-amber'] = {
+      start: function() { if (!running) { running = true; needsResize = true; requestAnimationFrame(render); } },
+      stop: function() { running = false; }
+    };
+  })();
+
+  // ═══════════════════════════════════════
+  // 3. KINETIC GRID (Canvas 2D)
+  // ═══════════════════════════════════════
+  (function() {
+    var canvas = document.getElementById('shader-kinetic-grid');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var running = false;
+    var COLS = 25, ROWS = 15;
+    var DAMPING = 0.978, RETURN_FORCE = 0.003, SPRING_K_BASE = 0.12;
+    var IMPULSE_RATE = 0.7, IMPULSE_STRENGTH = 1.0;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0;
+    var nodeCount = COLS * ROWS;
+    var posX = new Float32Array(nodeCount), posY = new Float32Array(nodeCount);
+    var velX = new Float32Array(nodeCount), velY = new Float32Array(nodeCount);
+    var restX = new Float32Array(nodeCount), restY = new Float32Array(nodeCount);
+    var springs = [], flashes = [];
+    var lastTime = 0, timeSinceImpulse = 0, screenFlash = 0;
+    var spacingX = 0, spacingY = 0, marginX = 0, marginY = 0;
+    function idx(c, r) { return r * COLS + c; }
+    function buildGrid() {
+      marginX = W * 0.06; marginY = H * 0.06;
+      spacingX = (W - marginX * 2) / (COLS - 1);
+      spacingY = (H - marginY * 2) / (ROWS - 1);
+      for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
+        var i = idx(c, r); var x = marginX + c * spacingX; var y = marginY + r * spacingY;
+        restX[i] = x; restY[i] = y; posX[i] = x; posY[i] = y; velX[i] = 0; velY[i] = 0;
+      }
+      springs = [];
+      for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
+        var i = idx(c, r);
+        if (c < COLS - 1) springs.push(i, idx(c + 1, r), spacingX);
+        if (r < ROWS - 1) springs.push(i, idx(c, r + 1), spacingY);
+      }
+    }
+    function resize() {
+      var sz = getParentSize(canvas);
+      W = sz.w; H = sz.h;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      buildGrid();
+    }
+    function injectImpulse() {
+      var edge = Math.floor(Math.random() * 4);
+      var regionSize = 4 + Math.floor(Math.random() * 6);
+      var baseStrength = (22 + Math.random() * 14) * IMPULSE_STRENGTH;
+      var startNode, flashX, flashY;
+      if (edge === 0) { startNode = Math.floor(Math.random() * Math.max(1, COLS - regionSize)); flashX = marginX + (startNode + regionSize * 0.5) * spacingX; flashY = marginY; for (var c = startNode; c < startNode + regionSize && c < COLS; c++) { var i = idx(c, 0); var falloff = 1 - Math.abs(c - startNode - regionSize * 0.5) / (regionSize * 0.5); velY[i] += baseStrength * falloff * falloff; } }
+      else if (edge === 1) { startNode = Math.floor(Math.random() * Math.max(1, ROWS - regionSize)); flashX = marginX + (COLS - 1) * spacingX; flashY = marginY + (startNode + regionSize * 0.5) * spacingY; for (var r = startNode; r < startNode + regionSize && r < ROWS; r++) { var i = idx(COLS - 1, r); var falloff = 1 - Math.abs(r - startNode - regionSize * 0.5) / (regionSize * 0.5); velX[i] -= baseStrength * falloff * falloff; } }
+      else if (edge === 2) { startNode = Math.floor(Math.random() * Math.max(1, COLS - regionSize)); flashX = marginX + (startNode + regionSize * 0.5) * spacingX; flashY = marginY + (ROWS - 1) * spacingY; for (var c = startNode; c < startNode + regionSize && c < COLS; c++) { var i = idx(c, ROWS - 1); var falloff = 1 - Math.abs(c - startNode - regionSize * 0.5) / (regionSize * 0.5); velY[i] -= baseStrength * falloff * falloff; } }
+      else { startNode = Math.floor(Math.random() * Math.max(1, ROWS - regionSize)); flashX = marginX; flashY = marginY + (startNode + regionSize * 0.5) * spacingY; for (var r = startNode; r < startNode + regionSize && r < ROWS; r++) { var i = idx(0, r); var falloff = 1 - Math.abs(r - startNode - regionSize * 0.5) / (regionSize * 0.5); velX[i] += baseStrength * falloff * falloff; } }
+      flashes.push({ x: flashX, y: flashY, life: 1.0, ring: 1.0 });
+      screenFlash = 0.04;
+    }
+    function simulate() {
+      var springK = SPRING_K_BASE;
+      var springCount = springs.length / 3;
+      for (var s = 0; s < springCount; s++) {
+        var s3 = s * 3; var a = springs[s3]; var b = springs[s3 + 1]; var restLen = springs[s3 + 2];
+        var dx = posX[b] - posX[a]; var dy = posY[b] - posY[a];
+        var dist = Math.sqrt(dx * dx + dy * dy); if (dist < 0.001) continue;
+        var force = springK * (dist - restLen) / dist;
+        velX[a] += dx * force; velY[a] += dy * force; velX[b] -= dx * force; velY[b] -= dy * force;
+      }
+      for (var i = 0; i < nodeCount; i++) {
+        velX[i] += (restX[i] - posX[i]) * RETURN_FORCE; velY[i] += (restY[i] - posY[i]) * RETURN_FORCE;
+        velX[i] *= DAMPING; velY[i] *= DAMPING; posX[i] += velX[i]; posY[i] += velY[i];
+      }
+    }
+    function tensionColor(tension) {
+      var t = tension < 0 ? 0 : (tension > 1 ? 1 : tension);
+      var r, g, b, a;
+      if (t < 0.1) { var f = t / 0.1; r = 40 + f * 20; g = 14 + f * 8; b = 5 + f * 3; a = 0.25 + f * 0.1; }
+      else if (t < 0.3) { var f = (t - 0.1) / 0.2; r = 60 + f * 120; g = 22 + f * 38; b = 8 + f * 8; a = 0.35 + f * 0.2; }
+      else if (t < 0.55) { var f = (t - 0.3) / 0.25; r = 180 + f * 50; g = 60 + f * 60; b = 16 + f * 14; a = 0.55 + f * 0.2; }
+      else if (t < 0.8) { var f = (t - 0.55) / 0.25; r = 230 + f * 25; g = 120 + f * 100; b = 30 + f * 90; a = 0.75 + f * 0.15; }
+      else { var f = (t - 0.8) / 0.2; r = 255; g = 220 + f * 35; b = 120 + f * 120; a = 0.9 + f * 0.1; }
+      return { r: Math.round(r), g: Math.round(g), b: Math.round(b), a: a };
+    }
+    var ro = new ResizeObserver(function() { resize(); });
+    ro.observe(canvas.parentElement);
+    resize();
+    function render(now) {
+      if (!running) return;
+      var time = now * 0.001;
+      var dt = lastTime === 0 ? 0.016 : (time - lastTime); if (dt > 0.1) dt = 0.016;
+      lastTime = time;
+      timeSinceImpulse += dt;
+      if (timeSinceImpulse >= 1.8 / IMPULSE_RATE) { injectImpulse(); timeSinceImpulse -= 1.8 / IMPULSE_RATE - Math.random() * 0.5; }
+      simulate();
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = 'rgba(10, 8, 6, 0.35)';
+      ctx.fillRect(0, 0, W, H);
+      if (screenFlash > 0.001) { ctx.fillStyle = 'rgba(220, 100, 25, ' + screenFlash.toFixed(4) + ')'; ctx.fillRect(0, 0, W, H); screenFlash *= 0.88; }
+      var avgSpacing = (spacingX + spacingY) * 0.5;
+      var tensionScale = 1.0 / (avgSpacing * 0.35);
+      var breathe = 0.85 + 0.15 * Math.sin(time * 0.8);
+      ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+      var springCount = springs.length / 3;
+      for (var s = 0; s < springCount; s++) {
+        var s3 = s * 3; var a = springs[s3]; var b = springs[s3 + 1]; var restLen = springs[s3 + 2];
+        var ax = posX[a], ay = posY[a], bx = posX[b], by = posY[b];
+        var dx = bx - ax; var dy = by - ay; var dist = Math.sqrt(dx * dx + dy * dy);
+        var tension = Math.abs(dist - restLen) * tensionScale;
+        var col = tensionColor(tension);
+        var coreAlpha = (0.12 + tension * 0.6) * breathe; if (coreAlpha > 1) coreAlpha = 1;
+        ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by);
+        ctx.strokeStyle = 'rgba(' + col.r + ',' + col.g + ',' + col.b + ',' + coreAlpha.toFixed(4) + ')';
+        ctx.lineWidth = 0.6 + tension * 1.6; ctx.stroke();
+      }
+      for (var fi = flashes.length - 1; fi >= 0; fi--) {
+        var flash = flashes[fi]; flash.life -= dt * 2.0;
+        if (flash.ring !== undefined) flash.ring -= dt * 1.8;
+        if (flash.life <= 0) { flashes.splice(fi, 1); continue; }
+        var fl = flash.life; var flashRadius = (1 - fl) * 100 + 20; var flashAlpha = fl * fl * 0.8;
+        var grad = ctx.createRadialGradient(flash.x, flash.y, 0, flash.x, flash.y, flashRadius);
+        grad.addColorStop(0, 'rgba(255, 210, 150, ' + flashAlpha.toFixed(3) + ')');
+        grad.addColorStop(0.5, 'rgba(180, 70, 10, ' + (flashAlpha * 0.25).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(120, 40, 5, 0)');
+        ctx.beginPath(); ctx.arc(flash.x, flash.y, flashRadius, 0, Math.PI * 2);
+        ctx.fillStyle = grad; ctx.fill();
+      }
+      ctx.globalCompositeOperation = 'source-over';
+      requestAnimationFrame(render);
+    }
+    ctx.fillStyle = '#0a080e'; ctx.fillRect(0, 0, W, H);
+    injectImpulse();
+    activeShaders['shader-kinetic-grid'] = {
+      start: function() { if (!running) { running = true; lastTime = 0; requestAnimationFrame(render); } },
+      stop: function() { running = false; }
+    };
+  })();
+
+  // ═══════════════════════════════════════
+  // 4. CLOCKWORK MIND (Canvas 2D)
+  // ═══════════════════════════════════════
+  (function() {
+    var canvas = document.getElementById('shader-clockwork-mind');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var running = false;
+    var ROTATION_SPEED = 0.5, GEAR_DETAIL = 0.5;
+    var dpr, width, height, cx, cy, scale;
+    var PALETTE = [
+      {r:185,g:148,b:100},{r:200,g:170,b:110},{r:210,g:175,b:90},{r:175,g:130,b:85},
+      {r:165,g:142,b:108},{r:195,g:160,b:105},{r:180,g:155,b:115},{r:190,g:145,b:95},
+      {r:205,g:180,b:130},{r:170,g:135,b:90},{r:200,g:165,b:100},{r:188,g:152,b:98}
+    ];
+    var TOOTH_LAND_FRACTION = 0.40;
+    var gearDefs = [];
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var sz = getParentSize(canvas);
+      width = sz.w; height = sz.h;
+      canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx = width * 0.7; cy = height * 0.5;
+      buildGearSystem();
+    }
+    function buildGearSystem() {
+      var minDim = Math.min(width, height);
+      scale = minDim / 700;
+      var mod = 4.2 * scale;
+      var defs = [
+        {teeth:40,spoke:1},{teeth:20,spoke:2,meshWith:0},{teeth:28,spoke:0,meshWith:0},
+        {teeth:16,spoke:3,meshWith:0},{teeth:24,spoke:1,meshWith:0},{teeth:14,spoke:2,meshWith:1},
+        {teeth:18,spoke:0,meshWith:2},{teeth:12,spoke:3,meshWith:3},{teeth:22,spoke:1,meshWith:4},
+        {teeth:10,spoke:2,meshWith:5},{teeth:10,spoke:0,meshWith:7},{teeth:14,spoke:3,meshWith:8}
+      ];
+      var placementAngles = [0,-2.4,-0.8,0.7,2.3,-3.2,-1.5,1.5,3.1,-3.9,2.2,3.8];
+      gearDefs = [];
+      var centralPitchR = defs[0].teeth * mod / 2;
+      gearDefs.push({teeth:defs[0].teeth,pitchRadius:centralPitchR,x:cx,y:cy,phase:0,speed:1,direction:1,color:PALETTE[0],spokeStyle:defs[0].spoke,mod:mod,depth:0});
+      for (var i = 1; i < defs.length; i++) {
+        var def = defs[i]; var parent = gearDefs[def.meshWith];
+        var childTeeth = def.teeth; var childPitchR = childTeeth * mod / 2;
+        var meshDist = parent.pitchRadius + childPitchR;
+        var placementAngle = placementAngles[i];
+        var gx = parent.x + Math.cos(placementAngle) * meshDist;
+        var gy = parent.y + Math.sin(placementAngle) * meshDist;
+        var speed = parent.speed * parent.teeth / childTeeth;
+        var direction = -parent.direction;
+        var parentPitch = (2 * Math.PI) / parent.teeth;
+        var childPitch = (2 * Math.PI) / childTeeth;
+        var contactInParentLocal = placementAngle - parent.phase;
+        var childAngularOffset = -((((contactInParentLocal % parentPitch) + parentPitch) % parentPitch)) * parent.teeth / childTeeth;
+        var childPhase = ((placementAngle + Math.PI) - childAngularOffset - childPitch / 2) % (2 * Math.PI);
+        gearDefs.push({teeth:childTeeth,pitchRadius:childPitchR,x:gx,y:gy,phase:childPhase,speed:speed,direction:direction,color:PALETTE[i%PALETTE.length],spokeStyle:def.spoke,mod:mod,depth:parent.depth+1});
+      }
+    }
+    function drawGear(g, time) {
+      var teeth = g.teeth, pr = g.pitchRadius, mod = g.mod;
+      var addendum = mod * 1.0, dedendum = mod * 1.25;
+      var tipR = pr + addendum, rootR = pr - dedendum;
+      var rot = g.direction * g.speed * time * ROTATION_SPEED + g.phase;
+      ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(rot);
+      ctx.beginPath();
+      var toothAngle = (2 * Math.PI) / teeth;
+      var halfToothArc = toothAngle * TOOTH_LAND_FRACTION / 2;
+      var flangeWidth = toothAngle * 0.06;
+      for (var t = 0; t < teeth; t++) {
+        var baseAngle = t * toothAngle;
+        var rootStart = baseAngle - toothAngle / 2;
+        var flankStart = baseAngle - halfToothArc - flangeWidth;
+        var tipStart = baseAngle - halfToothArc;
+        var tipEnd = baseAngle + halfToothArc;
+        var flankEnd = baseAngle + halfToothArc + flangeWidth;
+        var rootEnd = baseAngle + toothAngle / 2;
+        if (t === 0) ctx.moveTo(Math.cos(rootStart) * rootR, Math.sin(rootStart) * rootR);
+        ctx.arc(0, 0, rootR, rootStart, flankStart, false);
+        var riseCtrlR = (rootR + tipR) / 2 + (tipR - rootR) * 0.15;
+        var riseCtrlAngle = (flankStart + tipStart) / 2;
+        ctx.quadraticCurveTo(Math.cos(riseCtrlAngle) * riseCtrlR, Math.sin(riseCtrlAngle) * riseCtrlR, Math.cos(tipStart) * tipR, Math.sin(tipStart) * tipR);
+        ctx.arc(0, 0, tipR, tipStart, tipEnd, false);
+        var fallCtrlAngle = (tipEnd + flankEnd) / 2;
+        ctx.quadraticCurveTo(Math.cos(fallCtrlAngle) * riseCtrlR, Math.sin(fallCtrlAngle) * riseCtrlR, Math.cos(flankEnd) * rootR, Math.sin(flankEnd) * rootR);
+        ctx.arc(0, 0, rootR, flankEnd, rootEnd, false);
+      }
+      ctx.closePath();
+      var col = g.color;
+      var brightR = Math.min(255, col.r + 70), brightG = Math.min(255, col.g + 60), brightB = Math.min(255, col.b + 50);
+      var darkR = Math.max(0, col.r - 60), darkG = Math.max(0, col.g - 60), darkB = Math.max(0, col.b - 60);
+      var specAngle = time * 0.3 + g.depth * 1.5;
+      var grad = ctx.createRadialGradient(Math.cos(specAngle) * pr * 0.3, Math.sin(specAngle) * pr * 0.3, pr * 0.05, 0, 0, tipR);
+      grad.addColorStop(0, 'rgba(' + brightR + ',' + brightG + ',' + brightB + ',0.95)');
+      grad.addColorStop(0.3, 'rgba(' + col.r + ',' + col.g + ',' + col.b + ',0.88)');
+      grad.addColorStop(1, 'rgba(' + darkR + ',' + darkG + ',' + darkB + ',0.9)');
+      ctx.fillStyle = grad; ctx.fill();
+      ctx.strokeStyle = 'rgba(' + brightR + ',' + brightG + ',' + brightB + ',0.25)';
+      ctx.lineWidth = 0.8 * scale; ctx.stroke();
+      var hubR = Math.max(pr * 0.12, 4 * scale);
+      var hubGrad = ctx.createRadialGradient(0, 0, hubR * 0.2, 0, 0, hubR * 1.5);
+      hubGrad.addColorStop(0, 'rgba(' + brightR + ',' + brightG + ',' + brightB + ',0.9)');
+      hubGrad.addColorStop(1, 'rgba(' + darkR + ',' + darkG + ',' + darkB + ',0.8)');
+      ctx.beginPath(); ctx.arc(0, 0, hubR * 1.4, 0, Math.PI * 2);
+      ctx.fillStyle = hubGrad; ctx.fill();
+      ctx.beginPath(); ctx.arc(0, 0, hubR * 0.5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(15, 12, 10, 0.9)'; ctx.fill();
+      ctx.restore();
+    }
+    var startTime = null;
+    var ro = new ResizeObserver(function() { resize(); });
+    ro.observe(canvas.parentElement);
+    resize();
+    function render(timestamp) {
+      if (!running) return;
+      if (!startTime) startTime = timestamp;
+      var time = (timestamp - startTime) / 1000;
+      ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, width, height);
+      var vig = ctx.createRadialGradient(cx, cy, Math.min(width, height) * 0.15, cx, cy, Math.max(width, height) * 0.65);
+      vig.addColorStop(0, 'rgba(25, 20, 15, 0.0)'); vig.addColorStop(1, 'rgba(5, 3, 2, 0.6)');
+      ctx.fillStyle = vig; ctx.fillRect(0, 0, width, height);
+      var glowR = Math.min(width, height) * 0.35;
+      var glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, glowR);
+      glow.addColorStop(0, 'rgba(200, 149, 108, 0.04)'); glow.addColorStop(1, 'rgba(185, 140, 90, 0)');
+      ctx.fillStyle = glow; ctx.fillRect(0, 0, width, height);
+      for (var i = gearDefs.length - 1; i >= 0; i--) drawGear(gearDefs[i], time);
+      requestAnimationFrame(render);
+    }
+    activeShaders['shader-clockwork-mind'] = {
+      start: function() { if (!running) { running = true; startTime = null; requestAnimationFrame(render); } },
+      stop: function() { running = false; }
+    };
+  })();
+
+  // ═══════════════════════════════════════
+  // 5. FLOW FIELD (Canvas 2D)
+  // ═══════════════════════════════════════
+  (function() {
+    var canvas = document.getElementById('shader-flow-field');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var running = false;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0;
+    // Compact simplex noise
+    var F2 = 0.5 * (Math.sqrt(3) - 1), G2 = (3 - Math.sqrt(3)) / 6;
+    var F3 = 1 / 3, G3 = 1 / 6;
+    var grad3 = [[1,1,0],[-1,1,0],[1,-1,0],[-1,-1,0],[1,0,1],[-1,0,1],[1,0,-1],[-1,0,-1],[0,1,1],[0,-1,1],[0,1,-1],[0,-1,-1]];
+    var perm = new Uint8Array(512), permMod12 = new Uint8Array(512);
+    var p = new Uint8Array(256); var seed = 42;
+    for (var i = 0; i < 256; i++) p[i] = i;
+    for (var i = 255; i > 0; i--) { seed = (seed * 16807 + 0) % 2147483647; var j = seed % (i + 1); var tmp = p[i]; p[i] = p[j]; p[j] = tmp; }
+    for (var i = 0; i < 512; i++) { perm[i] = p[i & 255]; permMod12[i] = perm[i] % 12; }
+    function noise3D(xin, yin, zin) {
+      var s = (xin + yin + zin) * F3;
+      var i = Math.floor(xin + s), j = Math.floor(yin + s), k = Math.floor(zin + s);
+      var t = (i + j + k) * G3;
+      var x0 = xin - (i - t), y0 = yin - (j - t), z0 = zin - (k - t);
+      var i1, j1, k1, i2, j2, k2;
+      if (x0 >= y0) { if (y0 >= z0) { i1=1;j1=0;k1=0;i2=1;j2=1;k2=0; } else if (x0 >= z0) { i1=1;j1=0;k1=0;i2=1;j2=0;k2=1; } else { i1=0;j1=0;k1=1;i2=1;j2=0;k2=1; } }
+      else { if (y0 < z0) { i1=0;j1=0;k1=1;i2=0;j2=1;k2=1; } else if (x0 < z0) { i1=0;j1=1;k1=0;i2=0;j2=1;k2=1; } else { i1=0;j1=1;k1=0;i2=1;j2=1;k2=0; } }
+      var x1 = x0 - i1 + G3, y1 = y0 - j1 + G3, z1 = z0 - k1 + G3;
+      var x2 = x0 - i2 + 2*G3, y2 = y0 - j2 + 2*G3, z2 = z0 - k2 + 2*G3;
+      var x3 = x0 - 1 + 3*G3, y3 = y0 - 1 + 3*G3, z3 = z0 - 1 + 3*G3;
+      var ii = i & 255, jj = j & 255, kk = k & 255;
+      var n0, n1, n2, n3;
+      var t0 = 0.6 - x0*x0 - y0*y0 - z0*z0; if (t0 < 0) n0 = 0; else { t0 *= t0; var gi = permMod12[ii+perm[jj+perm[kk]]]; n0 = t0*t0*(grad3[gi][0]*x0+grad3[gi][1]*y0+grad3[gi][2]*z0); }
+      var t1 = 0.6 - x1*x1 - y1*y1 - z1*z1; if (t1 < 0) n1 = 0; else { t1 *= t1; var gi = permMod12[ii+i1+perm[jj+j1+perm[kk+k1]]]; n1 = t1*t1*(grad3[gi][0]*x1+grad3[gi][1]*y1+grad3[gi][2]*z1); }
+      var t2 = 0.6 - x2*x2 - y2*y2 - z2*z2; if (t2 < 0) n2 = 0; else { t2 *= t2; var gi = permMod12[ii+i2+perm[jj+j2+perm[kk+k2]]]; n2 = t2*t2*(grad3[gi][0]*x2+grad3[gi][1]*y2+grad3[gi][2]*z2); }
+      var t3 = 0.6 - x3*x3 - y3*y3 - z3*z3; if (t3 < 0) n3 = 0; else { t3 *= t3; var gi = permMod12[ii+1+perm[jj+1+perm[kk+1]]]; n3 = t3*t3*(grad3[gi][0]*x3+grad3[gi][1]*y3+grad3[gi][2]*z3); }
+      return 32 * (n0 + n1 + n2 + n3);
+    }
+    var PARTICLE_COUNT = 800;
+    var NOISE_SCALE = 0.0025, SPEED = 1.2;
+    var palette = [{r:200,g:149,b:108},{r:212,g:165,b:116},{r:224,g:120,b:80},{r:190,g:130,b:90},{r:230,g:180,b:140},{r:210,g:100,b:70},{r:180,g:160,b:120}];
+    var particles = [];
+    function createParticle() { return { x: Math.random() * W, y: Math.random() * H, speed: 0.4 + Math.random() * 1.0, alpha: 0.15 + Math.random() * 0.55, size: 0.5 + Math.random() * 1.5 }; }
+    function initParticles() { particles = []; for (var i = 0; i < PARTICLE_COUNT; i++) particles.push(createParticle()); }
+    function getColor(noiseVal) {
+      var t = (noiseVal + 1) * 0.5; var idx = t * (palette.length - 1);
+      var i = Math.floor(idx); var f = idx - i;
+      var a = palette[Math.min(i, palette.length - 1)]; var b = palette[Math.min(i + 1, palette.length - 1)];
+      return { r: a.r + (b.r - a.r) * f, g: a.g + (b.g - a.g) * f, b: a.b + (b.b - a.b) * f };
+    }
+    var time = 0;
+    function resize() {
+      var sz = getParentSize(canvas);
+      W = sz.w; H = sz.h;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, W, H);
+      initParticles();
+    }
+    var ro = new ResizeObserver(function() { resize(); });
+    ro.observe(canvas.parentElement);
+    resize();
+    function render() {
+      if (!running) return;
+      ctx.fillStyle = 'rgba(10, 10, 10, 0.03)'; ctx.fillRect(0, 0, W, H);
+      time += 0.0008;
+      for (var i = 0; i < PARTICLE_COUNT; i++) {
+        var p = particles[i];
+        var nx = p.x * NOISE_SCALE, ny = p.y * NOISE_SCALE;
+        var angle = noise3D(nx, ny, time) * Math.PI * 2;
+        var colorNoise = noise3D(nx * 1.5 + 100, ny * 1.5 + 100, time * 0.5);
+        var vx = Math.cos(angle) * p.speed * SPEED;
+        var vy = Math.sin(angle) * p.speed * SPEED;
+        var px = p.x, py = p.y;
+        p.x += vx; p.y += vy;
+        var color = getColor(colorNoise);
+        ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(p.x, p.y);
+        ctx.strokeStyle = 'rgba(' + Math.round(color.r) + ',' + Math.round(color.g) + ',' + Math.round(color.b) + ',' + p.alpha + ')';
+        ctx.lineWidth = p.size; ctx.stroke();
+        if (p.x < -20 || p.x > W + 20 || p.y < -20 || p.y > H + 20) { p.x = Math.random() * W; p.y = Math.random() * H; }
+      }
+      requestAnimationFrame(render);
+    }
+    activeShaders['shader-flow-field'] = {
+      start: function() { if (!running) { running = true; requestAnimationFrame(render); } },
+      stop: function() { running = false; }
+    };
+  })();
+
+  // ═══════════════════════════════════════
+  // 6. GENERATIVE TREE (Canvas 2D)
+  // ═══════════════════════════════════════
+  (function() {
+    var canvas = document.getElementById('shader-generative-tree');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var running = false;
+    var W, H;
+    var MAX_DEPTH = 7, GROWTH_SPEED_BASE = 0.006;
+    var HOLD_DURATION = 400, FADE_DURATION = 180, WAIT_DURATION = 80;
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function rand(lo, hi) { return Math.random() * (hi - lo) + lo; }
+    function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+    function smoothstep(a, b, t) { t = Math.max(0, Math.min(1, (t - a) / (b - a))); return t * t * (3 - 2 * t); }
+    var PALETTE = [{r:78,g:45,b:14},{r:125,g:76,b:28},{r:172,g:118,b:50},{r:205,g:158,b:82},{r:218,g:182,b:108},{r:215,g:195,b:135}];
+    function colorForDepth(depth, hueShift) {
+      var t = depth / MAX_DEPTH; var idx = t * (PALETTE.length - 1);
+      var i0 = Math.floor(idx); var i1 = Math.min(PALETTE.length - 1, i0 + 1); var f = idx - i0;
+      var r = lerp(PALETTE[i0].r, PALETTE[i1].r, f); var g = lerp(PALETTE[i0].g, PALETTE[i1].g, f); var b = lerp(PALETTE[i0].b, PALETTE[i1].b, f);
+      if (hueShift !== undefined) { var strength = t * t * 22; r += hueShift * strength; g += hueShift * strength * -0.5; }
+      return { r: r, g: g, b: b };
+    }
+    var allBranches = [], treeAlpha = 1, treeState = 'growing', holdTimer = 0, fadeTimer = 0, waitTimer = 0;
+    function getSwayAngle(branch, time) {
+      var total = 0, b = branch;
+      while (b) { var a = b.swayAmp; total += Math.sin(time * 0.0005 + b.swayPhase) * a + Math.sin(time * 0.0003 + b.swayPhase * 1.7) * a * 0.6; b = b.parent; }
+      return total;
+    }
+    function getBranchEnd(branch, progress, time) {
+      var sway = getSwayAngle(branch, time); var angle = branch.angle + sway;
+      var len = branch.length * progress;
+      var perpX = -Math.sin(angle); var perpY = Math.cos(angle); var curveOff = branch.curvature * len;
+      return { x: branch.x0 + Math.cos(angle) * len + perpX * curveOff, y: branch.y0 + Math.sin(angle) * len + perpY * curveOff };
+    }
+    function spawnChildren(parent) {
+      if (parent.depth >= MAX_DEPTH) return;
+      var numChildren = parent.depth < 3 ? 2 + (Math.random() < 0.4 ? 1 : 0) : (Math.random() < 0.25 ? 3 : 2);
+      var pruneChance = parent.depth <= 3 ? 0 : parent.depth <= 5 ? 0.1 : 0.3;
+      if (Math.random() < pruneChance) numChildren = Math.max(1, numChildren - 1);
+      var spread = parent.depth < 2 ? rand(0.32, 0.48) : rand(0.38, 0.6);
+      for (var i = 0; i < numChildren; i++) {
+        var angleOffset;
+        if (numChildren === 1) angleOffset = rand(-0.25, 0.25);
+        else if (numChildren === 2) angleOffset = (i === 0 ? -1 : 1) * rand(0.18, spread);
+        else angleOffset = (i - 1) * spread + rand(-0.1, 0.1);
+        var ep = getBranchEnd(parent, 1, 0);
+        var child = {
+          x0: ep.x, y0: ep.y, angle: parent.angle + angleOffset,
+          length: parent.length * rand(0.58, 0.76), thickness: Math.max(0.4, parent.thickness * rand(0.48, 0.67)),
+          depth: parent.depth + 1, growthProgress: 0, growthSpeed: GROWTH_SPEED_BASE * rand(1.0, 1.5) * (1 + parent.depth * 0.1),
+          children: [], spawned: false, swayPhase: rand(0, Math.PI * 2), swayAmp: 0.0018 * (parent.depth + 1) * rand(0.7, 1.3),
+          curvature: rand(-0.04, 0.04) * (1 + parent.depth * 0.12), hueShift: Math.max(-1, Math.min(1, parent.hueShift + rand(-0.35, 0.35))), parent: parent
+        };
+        parent.children.push(child); allBranches.push(child);
+      }
+    }
+    function createTree() {
+      allBranches = [];
+      var trunkLen = H * rand(0.23, 0.28); var trunkThick = Math.max(8, W * 0.015);
+      allBranches.push({
+        x0: W / 2 + rand(-W * 0.03, W * 0.03), y0: H + trunkThick * 0.5,
+        angle: -Math.PI / 2 + rand(-0.05, 0.05), length: trunkLen, thickness: trunkThick,
+        depth: 0, growthProgress: 0, growthSpeed: GROWTH_SPEED_BASE * rand(0.9, 1.1),
+        children: [], spawned: false, swayPhase: rand(0, Math.PI * 2), swayAmp: 0.0008,
+        curvature: rand(-0.015, 0.015), hueShift: 0, parent: null
+      });
+      treeState = 'growing'; holdTimer = fadeTimer = waitTimer = 0; treeAlpha = 1;
+    }
+    function drawBranch(b, time) {
+      if (b.growthProgress <= 0) return;
+      var sway = getSwayAngle(b, time); var angle = b.angle + sway;
+      var progress = easeOutCubic(b.growthProgress); var len = b.length * progress;
+      var x1 = b.x0, y1 = b.y0;
+      var perpX = -Math.sin(angle), perpY = Math.cos(angle);
+      var curveOff = b.curvature * len * 1.4;
+      var x2 = x1 + Math.cos(angle) * len + perpX * curveOff * 0.7;
+      var y2 = y1 + Math.sin(angle) * len + perpY * curveOff * 0.7;
+      var cpx1 = x1 + Math.cos(angle) * len * 0.33 + perpX * curveOff * 0.4;
+      var cpy1 = y1 + Math.sin(angle) * len * 0.33 + perpY * curveOff * 0.4;
+      var cpx2 = x1 + Math.cos(angle) * len * 0.66 + perpX * curveOff * 0.85;
+      var cpy2 = y1 + Math.sin(angle) * len * 0.66 + perpY * curveOff * 0.85;
+      var col = colorForDepth(b.depth, b.hueShift);
+      var depthT = b.depth / MAX_DEPTH;
+      var baseAlpha = b.depth <= 1 ? 0.95 : lerp(0.92, 0.35, depthT);
+      var thickBase = b.thickness;
+      ctx.beginPath(); ctx.moveTo(x1, y1);
+      ctx.bezierCurveTo(cpx1, cpy1, cpx2, cpy2, x2, y2);
+      ctx.strokeStyle = 'rgba(' + (col.r | 0) + ',' + (col.g | 0) + ',' + (col.b | 0) + ',' + baseAlpha + ')';
+      ctx.lineWidth = thickBase * lerp(1, 0.3, progress); ctx.lineCap = 'round'; ctx.stroke();
+    }
+    function resize() {
+      var sz = getParentSize(canvas); W = sz.w; H = sz.h;
+      canvas.width = W; canvas.height = H;
+      createTree();
+    }
+    var ro = new ResizeObserver(function() { resize(); });
+    ro.observe(canvas.parentElement);
+    resize();
+    function recalcPositions(time) { for (var i = 0; i < allBranches.length; i++) { var b = allBranches[i]; if (b.parent) { var pe = getBranchEnd(b.parent, 1, time); b.x0 = pe.x; b.y0 = pe.y; } } }
+    function updateBranches() {
+      var allDone = true;
+      for (var i = 0; i < allBranches.length; i++) {
+        var b = allBranches[i];
+        if (b.growthProgress < 1) { b.growthProgress = Math.min(1, b.growthProgress + b.growthSpeed); allDone = false; }
+        if (b.growthProgress >= 0.65 && !b.spawned) { b.spawned = true; spawnChildren(b); }
+      }
+      return allDone;
+    }
+    function drawScene(time) {
+      ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, W, H);
+      if (treeAlpha > 0.05) {
+        var cx2 = W / 2, cy2 = H * 0.38;
+        var canopyGlow = ctx.createRadialGradient(cx2, cy2, 0, cx2, cy2, H * 0.42);
+        canopyGlow.addColorStop(0, 'rgba(60, 36, 12, ' + (0.2 * treeAlpha) + ')');
+        canopyGlow.addColorStop(1, 'rgba(10, 10, 10, 0)');
+        ctx.fillStyle = canopyGlow; ctx.fillRect(0, 0, W, H);
+      }
+      recalcPositions(time);
+      ctx.save(); ctx.globalAlpha = treeAlpha;
+      for (var i = 0; i < allBranches.length; i++) drawBranch(allBranches[i], time);
+      ctx.restore();
+    }
+    function frame(time) {
+      if (!running) return;
+      switch (treeState) {
+        case 'growing': var done = updateBranches(); drawScene(time); if (done) { treeState = 'holding'; holdTimer = 0; } break;
+        case 'holding': drawScene(time); holdTimer++; if (holdTimer >= HOLD_DURATION) { treeState = 'fading'; fadeTimer = 0; } break;
+        case 'fading': fadeTimer++; treeAlpha = Math.max(0, 1 - fadeTimer / FADE_DURATION); drawScene(time); if (fadeTimer >= FADE_DURATION) { treeState = 'waiting'; waitTimer = 0; } break;
+        case 'waiting': ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, W, H); waitTimer++; if (waitTimer >= WAIT_DURATION) createTree(); break;
+      }
+      requestAnimationFrame(frame);
+    }
+    activeShaders['shader-generative-tree'] = {
+      start: function() { if (!running) { running = true; createTree(); requestAnimationFrame(frame); } },
+      stop: function() { running = false; }
+    };
+  })();
+
+  // ═══════════════════════════════════════
+  // 7. PENDULUM WAVE (Canvas 2D)
+  // ═══════════════════════════════════════
+  (function() {
+    var canvas = document.getElementById('shader-pendulum-wave');
+    if (!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var running = false;
+    var NUM_PENDULUMS = 15;
+    var CYCLE_DURATION = 60;
+    var BASE_OSCILLATIONS = 30;
+    var AMPLITUDE_RAD = 35 * Math.PI / 180;
+    var TRAIL_LENGTH = 50;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = 0, H = 0;
+    var AMBER = {r:200,g:149,b:108}, GOLD = {r:212,g:165,b:116}, CORAL = {r:224,g:120,b:80};
+    function lerpColor(a, b, t) { return { r: Math.round(a.r + (b.r - a.r) * t), g: Math.round(a.g + (b.g - a.g) * t), b: Math.round(a.b + (b.b - a.b) * t) }; }
+    function getColor(i) { var t = i / (NUM_PENDULUMS - 1); return t < 0.5 ? lerpColor(AMBER, GOLD, t * 2) : lerpColor(GOLD, CORAL, (t - 0.5) * 2); }
+    var pendulums = [];
+    function initPendulums() {
+      pendulums = [];
+      for (var i = 0; i < NUM_PENDULUMS; i++) {
+        var oscillations = BASE_OSCILLATIONS + i;
+        var period = CYCLE_DURATION / oscillations;
+        pendulums.push({ index: i, color: getColor(i), period: period, omega: 2 * Math.PI / period, length: 9.81 * Math.pow(period / (2 * Math.PI), 2), trail: [] });
+      }
+    }
+    initPendulums();
+    var maxPhysicalLength = pendulums[0].length;
+    var minPhysicalLength = pendulums[NUM_PENDULUMS - 1].length;
+    function resize() {
+      var sz = getParentSize(canvas);
+      W = sz.w; H = sz.h;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    var ro = new ResizeObserver(function() { resize(); });
+    ro.observe(canvas.parentElement);
+    resize();
+    var startTime = null;
+    function render(timestamp) {
+      if (!running) return;
+      if (!startTime) startTime = timestamp;
+      var time = (timestamp - startTime) / 1000;
+      ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, W, H);
+      var margin = W * 0.1; var usableWidth = W - margin * 2;
+      var pivotY = H * 0.08; var maxDisplayLength = H * 0.72; var minDisplayLength = H * 0.38;
+      ctx.strokeStyle = 'rgba(200, 149, 108, 0.15)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(margin - 20, pivotY); ctx.lineTo(W - margin + 20, pivotY); ctx.stroke();
+      var bobPositions = [];
+      for (var i = 0; i < NUM_PENDULUMS; i++) {
+        var p = pendulums[i];
+        var pivotX = margin + (usableWidth / (NUM_PENDULUMS - 1)) * i;
+        var lengthRatio = (p.length - minPhysicalLength) / (maxPhysicalLength - minPhysicalLength);
+        var displayLength = minDisplayLength + (maxDisplayLength - minDisplayLength) * lengthRatio;
+        var angle = AMPLITUDE_RAD * Math.cos(p.omega * time);
+        var bobX = pivotX + Math.sin(angle) * displayLength;
+        var bobY = pivotY + Math.cos(angle) * displayLength;
+        bobPositions.push({ x: bobX, y: bobY, pivotX: pivotX, pivotY: pivotY });
+        p.trail.push({ x: bobX, y: bobY });
+        if (p.trail.length > TRAIL_LENGTH) p.trail.shift();
+      }
+      for (var i = 0; i < NUM_PENDULUMS; i++) {
+        var p = pendulums[i]; var col = p.color; var trail = p.trail;
+        if (trail.length < 2) continue;
+        for (var j = 1; j < trail.length; j++) {
+          var t = j / trail.length; var alpha = t * t * 0.25;
+          ctx.beginPath(); ctx.moveTo(trail[j - 1].x, trail[j - 1].y); ctx.lineTo(trail[j].x, trail[j].y);
+          ctx.strokeStyle = 'rgba(' + col.r + ',' + col.g + ',' + col.b + ',' + alpha + ')';
+          ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.stroke();
+        }
+      }
+      if (bobPositions.length > 1) {
+        ctx.beginPath(); ctx.moveTo(bobPositions[0].x, bobPositions[0].y);
+        for (var i = 1; i < bobPositions.length; i++) {
+          if (i < bobPositions.length - 1) { var cpx = (bobPositions[i].x + bobPositions[i + 1].x) / 2; var cpy = (bobPositions[i].y + bobPositions[i + 1].y) / 2; ctx.quadraticCurveTo(bobPositions[i].x, bobPositions[i].y, cpx, cpy); }
+          else ctx.lineTo(bobPositions[i].x, bobPositions[i].y);
+        }
+        ctx.strokeStyle = 'rgba(212, 165, 116, 0.15)'; ctx.lineWidth = 1; ctx.stroke();
+      }
+      for (var i = 0; i < NUM_PENDULUMS; i++) {
+        var p = pendulums[i]; var col = p.color; var bob = bobPositions[i];
+        ctx.beginPath(); ctx.moveTo(bob.pivotX, bob.pivotY); ctx.lineTo(bob.x, bob.y);
+        ctx.strokeStyle = 'rgba(' + col.r + ',' + col.g + ',' + col.b + ',0.2)'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.beginPath(); ctx.arc(bob.pivotX, bob.pivotY, 2, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + col.r + ',' + col.g + ',' + col.b + ',0.3)'; ctx.fill();
+        var glowRadius = 18;
+        var glow = ctx.createRadialGradient(bob.x, bob.y, 0, bob.x, bob.y, glowRadius);
+        glow.addColorStop(0, 'rgba(' + col.r + ',' + col.g + ',' + col.b + ',0.3)');
+        glow.addColorStop(1, 'rgba(' + col.r + ',' + col.g + ',' + col.b + ',0)');
+        ctx.beginPath(); ctx.arc(bob.x, bob.y, glowRadius, 0, Math.PI * 2);
+        ctx.fillStyle = glow; ctx.fill();
+        ctx.beginPath(); ctx.arc(bob.x, bob.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(' + Math.min(255, col.r + 60) + ',' + Math.min(255, col.g + 60) + ',' + Math.min(255, col.b + 50) + ',0.9)'; ctx.fill();
+      }
+      requestAnimationFrame(render);
+    }
+    activeShaders['shader-pendulum-wave'] = {
+      start: function() { if (!running) { running = true; startTime = null; for (var i = 0; i < pendulums.length; i++) pendulums[i].trail = []; requestAnimationFrame(render); } },
+      stop: function() { running = false; }
+    };
+  })();
+
+})();
+</script>
+
+</body>
+</html>
